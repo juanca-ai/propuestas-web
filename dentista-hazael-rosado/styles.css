@@ -1,0 +1,112 @@
+/* VOICE everyday, sereno y limpio
+   IDEA agua fresca y esmalte brillante
+   PICTURE diente 3D de porcelana girando entre destellos, sobre olas líquidas
+   COLOUR blanco, azul marino #0e2a45, menta #22b5a4, aqua claro #e6f7f5
+   TYPE Plus Jakarta Sans 800 + Instrument Serif itálica para el acento
+   LAYOUT hero con texto a la izquierda y diente a la derecha; olas al pie; lista grande de tratamientos */
+:root{--bg:#ffffff;--ink:#0e2a45;--ink2:#46607a;--mute:#7890a6;--accent:#22b5a4;--accent-2:#0e2a45;--aqua:#e6f7f5;--line:rgba(14,42,69,.1)}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.02;margin:0}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--accent);letter-spacing:-.01em}
+.note{color:var(--mute);font-size:13.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 28px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover::before{transform:none}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-line:hover{color:#fff}
+.btn-sm{padding:10px 20px;font-size:14px}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding-block:16px;transition:background .35s,padding .35s,box-shadow .35s}
+.nav.is-solid{background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding-block:10px;box-shadow:0 1px 0 var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:18px;line-height:1.1}
+.logo small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+.tooth{width:34px;height:34px;border-radius:11px;background:var(--ink);position:relative;flex:none}
+.tooth::after{content:"";position:absolute;left:9px;top:8px;width:16px;height:18px;background:#fff;border-radius:7px 7px 4px 4px;clip-path:polygon(0 0,100% 0,100% 70%,78% 100%,60% 62%,40% 62%,22% 100%,0 70%)}
+.nav-links{display:flex;align-items:center;gap:28px;font-weight:600;font-size:15px}
+.nav-links a:not(.btn){text-decoration:none;color:var(--ink2)}
+.nav-links a:not(.btn):hover{color:var(--ink)}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding-block:120px 180px;background:radial-gradient(60% 70% at 78% 45%,var(--aqua),#fff 70%)}
+.hero-in{position:relative;z-index:2;pointer-events:none;max-width:1240px}
+.hero-in a{pointer-events:auto}
+.rating{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2);margin-bottom:26px}
+.stars{color:#f4b223;letter-spacing:1px}
+.rating b{color:var(--ink)}
+h1{font-size:clamp(46px,6.8vw,100px);font-weight:800;max-width:9.6em;margin-bottom:24px}
+h1 em{font-size:1.08em}
+.lead{font-size:clamp(17px,1.4vw,20px);color:var(--ink2);max-width:29em;margin:0 0 32px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.waves{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:180px;z-index:1}
+.wv1{fill:rgba(34,181,164,.16);animation:wv 9s ease-in-out infinite alternate}
+.wv2{fill:rgba(34,181,164,.28);animation:wv 7s ease-in-out -2s infinite alternate}
+.wv3{fill:#fff;animation:wv 11s ease-in-out -4s infinite alternate}
+@keyframes wv{to{transform:translateX(-60px) scaleY(1.12)}}
+
+.sec{padding-block:clamp(80px,10vw,140px)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+h2{font-size:clamp(38px,5.2vw,72px);font-weight:800}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:60px minmax(0,1.1fr) minmax(0,1fr) 40px;gap:20px;align-items:center;padding:28px 8px;border-bottom:1px solid var(--line);position:relative;transition:padding .4s,background .4s;cursor:default}
+.list li::before{content:"";position:absolute;inset:0;background:var(--aqua);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1;border-radius:18px}
+.list li:hover::before{transform:none}
+.list li:hover{padding-inline:24px}
+.list .n{font-weight:700;color:var(--accent)}
+.list h3{font-size:clamp(24px,2.6vw,36px);font-weight:700}
+.list p{margin:0;color:var(--ink2)}
+.list .arrow{font-size:24px;color:var(--accent);transform:translateX(-10px);opacity:0;transition:.35s}
+.list li:hover .arrow{transform:none;opacity:1}
+
+.first-visit{background:linear-gradient(180deg,#fff,var(--aqua))}
+.fv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.fv-sticky{position:sticky;top:110px}
+.ring{position:relative;width:180px;height:180px;margin-top:40px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:var(--line);stroke-width:10}
+.ring .ring-p{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:541;stroke-dashoffset:541;transition:stroke-dashoffset 2s cubic-bezier(.2,.7,.2,1) .3s}
+.ring.is-visible .ring-p{stroke-dashoffset:0}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:56px;font-weight:800;padding-bottom:18px}
+.ring small{position:absolute;left:0;right:0;bottom:56px;text-align:center;color:var(--mute)}
+.fv-steps{list-style:none;margin:0;padding:0;display:grid;gap:20px;counter-reset:s}
+.glass{position:relative;padding:30px;border-radius:26px;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #fff;box-shadow:0 24px 50px -30px rgba(14,42,69,.4)}
+.fv-steps li{counter-increment:s}
+.fv-steps li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;margin-bottom:16px}
+.fv-steps b{font-size:22px;letter-spacing:-.02em}
+.fv-steps p{margin:6px 0 0;color:var(--ink2)}
+
+.contact-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.hours{width:100%;border-collapse:collapse;margin:24px 0 8px;font-size:17px}
+.hours th{text-align:left;font-weight:600;padding:13px 0;border-bottom:1px solid var(--line)}
+.hours td{text-align:right;padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
+.phone{font-weight:800;font-size:22px;margin-top:22px;line-height:1.4}
+.phone a{color:var(--accent);text-decoration:none}
+.form-card{position:relative;padding:32px;border-radius:28px;background:var(--ink);color:#fff}
+.form-card label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px;color:#c9d6e3}
+.form-card label:first-child{margin-top:0}
+.form-card input,.form-card select{width:100%;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);font-size:16px;color:#fff;color-scheme:dark}
+.form-card input:focus,.form-card select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.form-card .btn{width:100%;margin-top:24px;background:var(--accent)}
+.form-card .btn::before{background:#fff}
+.form-card .btn:hover{color:var(--ink)}
+.form-ok{color:var(--accent);padding:24px 0}
+.form-ok strong{display:block;color:#fff;font-size:20px}
+.form-ok .note{color:#9fb3c6}
+
+.foot{padding-block:50px 100px;border-top:1px solid var(--line)}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.foot p{margin:0;color:var(--ink2)}
+
+@media(max-width:960px){
+  .fv,.contact-in{grid-template-columns:minmax(0,1fr)}
+  .fv-sticky{position:static}
+  .list li{grid-template-columns:44px minmax(0,1fr);row-gap:6px}
+  .list p{grid-column:2}
+  .list .arrow{display:none}
+}
+@media(max-width:700px){
+  .hero{align-items:flex-end;padding-top:44svh;padding-bottom:140px}
+  .hero .scene{bottom:auto;top:50px;height:44svh}
+  .waves{height:110px}
+  .form-card{padding:22px}
+  .ring{width:140px;height:140px}.ring b{font-size:44px}.ring small{bottom:40px}
+}

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raíz Verde Cancún</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercana y práctica, como la dueña que te explica en sus videos; cero tecnicismos.
+   IDEA: la bolsita de congelador con su etiqueta escrita a plumón: el pedido es "tu bolsita".
+   PICTURE: foto grande de portada a sangre; menú con foto por categoría; panel de pedido con cierre zip y etiqueta a mano.
+   COLOUR and TYPE: escarcha #eef5f1 de fondo, hoja #0d5a32 dominante, cúrcuma #f4a51c acento, betabel #a3124a para precios. Archivo ancho y pesado + Kalam (plumón) solo en etiquetas y precios.
+   LAYOUT: hero a todo lo ancho con titular abajo; menú en dos columnas: lista con filas y bolsita fija; en celular la bolsita sube con una barra abajo. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef5f1,#0a1a12);--paper:light-dark(#ffffff,#10261a);--ink:light-dark(#10251a,#e9f3ec);--soft:light-dark(#4b6455,#a6bdad);
+--leaf:#0d5a32;--leaf2:light-dark(#0d5a32,#5fc28a);--cur:#f4a51c;--beet:light-dark(#a3124a,#ff86ad);--line:light-dark(#d5e3da,#22412f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-weight:850;line-height:1.02;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,48px)}
+.hand{font-family:Kalam,cursive;font-weight:700}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--cur);outline-offset:3px;border-radius:6px}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.demo{background:var(--cur);color:#2a1700;text-align:center;font-size:14px;font-weight:600;padding:7px 16px}
+
+header{position:sticky;top:0;z-index:20;background:var(--leaf);color:#fff}
+header .in{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-stretch:125%;font-weight:900;font-size:22px;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px}
+header nav{display:flex;gap:22px;margin-left:auto}
+header nav a{text-decoration:none;font-weight:600;opacity:.88}
+header nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.bagbtn{border:0;background:#fff;color:var(--leaf);border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px;white-space:nowrap}
+.bagbtn b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--cur);color:#2a1700;margin-left:6px;font-size:14px}
+
+.hero{position:relative;background:var(--leaf);color:#fff;overflow:hidden}
+.hero img{display:block;width:100%;height:min(78vh,720px);min-height:440px;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,40,22,.78) 0%,rgba(6,40,22,.45) 45%,rgba(6,40,22,0) 75%),linear-gradient(180deg,rgba(6,40,22,0) 30%,rgba(6,40,22,.85) 100%)}
+.hero h1,.hero p{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero .copy{position:absolute;inset:auto 0 0 0;z-index:1;padding-bottom:clamp(28px,5vw,64px)}
+.hero h1{font-size:clamp(42px,7.4vw,96px);max-width:11ch}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:16px 0 26px;color:#e3f1e7}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;padding:14px 24px;font-weight:800;font-size:17px;text-decoration:none;min-height:52px;transition:transform .15s ease-out}
+.btn:active{transform:scale(.97)}
+.btn.cur{background:var(--cur);color:#2a1700}
+.btn.ghost{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.btn.wa{background:#1d9e50;color:#fff;width:100%}
+
+.steps{background:var(--paper);border-bottom:1px solid var(--line)}
+.steps ol{list-style:none;margin:0 auto;padding-block:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:baseline;color:var(--soft)}
+.steps li::before{content:counter(s);font-family:Kalam;font-weight:700;font-size:30px;line-height:1;color:var(--leaf2);flex:none;width:22px}
+.steps b{color:var(--ink);display:block}
+
+.shop{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(24px,4vw,56px);align-items:start;padding-block:clamp(40px,6vw,88px)}
+.intro{color:var(--soft);max-width:36em;margin:10px 0 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:26px 0 0;border-bottom:2px solid var(--line);scrollbar-width:none}
+.tabs button{flex:none;border:0;background:none;padding:12px 14px;font-weight:700;color:var(--soft);min-height:48px;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--leaf2)}
+.cathead{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;margin:26px 0 8px}
+.cathead img{width:200px;height:150px;object-fit:cover;border-radius:18px}
+.cathead p{margin:0;color:var(--soft)}
+.cathead h3{font-size:26px;margin-bottom:6px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.list h4{margin:0;font-size:18px;font-weight:800;font-stretch:110%}
+.list p{margin:2px 0 0;color:var(--soft);font-size:15px;max-width:44em}
+.flag{display:inline-block;margin-left:8px;font-family:Kalam;font-weight:700;color:var(--beet);font-size:15px;transform:rotate(-2deg)}
+.price{font-family:Kalam;font-weight:700;font-size:24px;color:var(--beet);white-space:nowrap;text-align:right}
+.price small{font-size:15px;color:var(--soft)}
+.qty{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.qty button{width:44px;height:44px;border:0;background:none;font-size:22px;font-weight:700}
+.qty button:hover{background:var(--line)}
+.qty output{min-width:26px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.qty.on{border-color:var(--leaf2)}
+.note{font-size:14px;color:var(--soft);margin-top:16px}
+
+.bag{position:sticky;top:88px;background:var(--paper);border-radius:6px 6px 22px 22px;padding:0 22px 22px;box-shadow:0 30px 60px -30px rgba(13,90,50,.45),inset 0 0 0 1px var(--line)}
+.zip{height:18px;margin:0 -22px 18px;background:linear-gradient(var(--leaf) 0 0) 0 4px/100% 4px no-repeat,linear-gradient(var(--beet) 0 0) 0 10px/100% 4px no-repeat;border-bottom:1px dashed var(--line)}
+.label{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.label h3{font-family:Kalam;font-stretch:normal;font-weight:700;font-size:30px;letter-spacing:0;transform:rotate(-1.5deg);color:var(--leaf2)}
+.label span{color:var(--soft);font-size:14px}
+.lines{list-style:none;margin:14px 0 6px;padding:0}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.lines li span:last-child{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.empty{color:var(--soft);font-size:15px;margin:14px 0}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 6px}
+.tot span:first-child{font-weight:800}
+.tot span:last-child{font-family:Kalam;font-weight:700;font-size:32px;color:var(--beet)}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 13px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+input:focus,select:focus,textarea:focus{border-color:var(--leaf2);outline:0}
+textarea{min-height:68px;resize:vertical}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.err{color:var(--beet);font-size:14px;font-weight:700;min-height:22px;margin:10px 0 4px}
+.preview{white-space:pre-wrap;background:#dcf8c6;color:#13261a;border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:14px;margin-top:14px;display:none}
+.sent{font-size:14px;color:var(--soft);margin:8px 0 0}
+
+.shots{background:var(--leaf);color:#fff;padding-block:clamp(48px,7vw,96px)}
+.shots .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.shots img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px}
+.shots p.lead{color:#d4eadb;margin:14px 0 28px;max-width:32em}
+.when{display:grid;gap:14px}
+.when div{border-radius:20px;padding:20px 22px;color:#fff}
+.when .a{background:#b86d05}.when .b{background:#8e0f40}
+.when small{font-family:Kalam;font-size:18px;font-weight:700}
+.when h3{font-size:24px;margin:4px 0 6px}
+.when p{margin:0}
+
+.faq{padding-block:clamp(48px,7vw,96px)}
+.faq .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.faq details{border-bottom:2px solid var(--line);padding:16px 0}
+.faq summary{font-weight:800;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:30px}
+.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--leaf2);transition:transform .2s ease-out}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:8px 0 0;color:var(--soft);max-width:40em}
+.faq summary::-webkit-details-marker{display:none}
+
+footer{background:#062816;color:#cfe3d5;padding-block:44px;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between}
+footer .logo{font-size:24px;color:#fff}
+.bar{display:none}
+
+@media(max-width:960px){
+ .shop{grid-template-columns:minmax(0,1fr)}.bag{position:static}header nav{display:none}header .bagbtn{margin-left:auto}
+ .bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;justify-content:space-between;align-items:center;gap:12px;background:var(--leaf);color:#fff;border:0;border-radius:16px;padding:15px 20px;font-weight:800;box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
+ .bar .hand{font-size:22px;color:var(--cur)}
+ body{padding-bottom:86px}}
+@media(max-width:700px){
+ .steps ol{grid-template-columns:minmax(0,1fr);gap:12px}
+ .shots .in,.faq .in{grid-template-columns:minmax(0,1fr)}
+ .cathead{grid-template-columns:110px minmax(0,1fr);gap:14px}.cathead img{width:110px;height:110px}
+ .list li{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}.list li>div:first-child{grid-column:1/-1}
+ .price{text-align:left}
+ header .bagbtn{display:none}
+ .hero img{height:80vh}
+ .hero::after{background:linear-gradient(180deg,rgba(6,40,22,.1) 15%,rgba(6,40,22,.9) 70%)}}
+@media(prefers-reduced-motion:no-preference){
+ .hero .copy>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}.hero .copy p{animation-delay:.08s}.hero .copy .cta{animation-delay:.16s}
+ @keyframes up{from{opacity:0;transform:translateY(18px)}}
+ .bump{display:inline-block;animation:bump .35s ease-out}@keyframes bump{40%{transform:scale(1.25)}}}
+</style>
+</head>
+<body>
+<div class="demo">Propuesta de diseño de ejemplo para Raíz Verde. Las fotos y los precios marcados con * son de muestra.</div>
+<header>
+  <div class="in">
+    <a class="logo" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36V18" stroke="#9be07a" stroke-width="3" stroke-linecap="round"/><path d="M20 20C10 20 6 12 7 5c8 0 13 5 13 15Z" fill="#9be07a"/><path d="M20 24c8 0 13-6 12-13-7 0-12 4-12 13Z" fill="#d6f2b0"/><path d="M13 36h14" stroke="#f4a51c" stroke-width="3" stroke-linecap="round"/></svg>Raíz Verde</a>
+    <nav aria-label="Secciones"><a href="#menu">Menú</a><a href="#shots">Shots</a><a href="#preguntas">Preguntas</a></nav>
+    <button class="bagbtn" data-go>Tu bolsita <b class="cnt">0</b></button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <img src="img/portada.jpg" width="1400" height="788" alt="Avenas trasnochadas, licuados y shots de fruta sobre una mesa entre hojas">
+  <div class="copy in">
+    <h1>Salud fácil y sin complicaciones</h1>
+    <p>Congelamos la frescura y conservamos los nutrientes. Avenas trasnochadas, bolsitas listas para tu licuado y shots naturales, entregados a domicilio en Cancún.</p>
+    <div class="cta"><a class="btn cur" href="#menu">Armar mi pedido</a><a class="btn ghost" href="#shots">¿Cuándo tomar mis shots?</a></div>
+  </div>
+</section>
+
+<section class="steps" aria-label="Cómo pedir">
+  <ol class="in">
+    <li><span><b>Llena tu bolsita</b>Elige del menú lo que quieres para la semana.</span></li>
+    <li><span><b>Mándala por WhatsApp</b>Tu pedido se escribe solo. Tú solo le das enviar.</span></li>
+    <li><span><b>Recíbela en casa</b>Te confirmamos el día. Congelas y listo.</span></li>
+  </ol>
+</section>
+
+<section id="menu">
+  <div class="in shop">
+    <div>
+      <h2>El menú</h2>
+      <p class="intro">Todo se prepara con ingredientes naturales. Agrega lo que quieras y tu pedido se va llenando a un lado.</p>
+      <div class="tabs" role="tablist" id="tabs" aria-label="Categorías"></div>
+      <div role="tabpanel" id="panel"></div>
+      <p class="note">* Precio de muestra para la propuesta. Los precios reales los pone Raíz Verde.</p>
+    </div>
+
+    <aside class="bag" id="pedido" aria-labelledby="bagt">
+      <div class="zip" aria-hidden="true"></div>
+      <div class="label"><h3 id="bagt">Tu bolsita</h3><span id="count">vacía</span></div>
+      <ul class="lines" id="lines"></ul>
+      <p class="empty" id="empty">Aún no agregas nada. Empieza con una avena o un paquete de shots.</p>
+      <div class="tot"><span>Total</span><span id="tot">$0</span></div>
+      <form id="f" novalidate>
+        <label for="nom">Tu nombre</label><input id="nom" autocomplete="name">
+        <label for="dir">Dirección o colonia en Cancún</label><input id="dir" autocomplete="street-address">
+        <div class="pair">
+          <div><label for="dia">¿Para cuándo?</label><select id="dia"><option>Lo antes posible</option><option>Mañana</option><option>Este fin de semana</option></select></div>
+          <div><label for="pago">Pago</label><select id="pago"><option>Transferencia</option><option>Efectivo al recibir</option></select></div>
+        </div>
+        <label for="nota">Notas: sabores, alergias u hora</label><textarea id="nota"></textarea>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn wa" type="submit"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>Enviar pedido por WhatsApp</button>
+      </form>
+      <div class="preview" id="prev"></div>
+      <p class="sent" id="link" hidden></p>
+    </aside>
+  </div>
+</section>
+
+<section class="shots" id="shots">
+  <div class="in">
+    <img src="img/shots.jpg" width="700" height="700" loading="lazy" alt="Shots de cúrcuma, betabel y frutos rojos con sus ingredientes">
+    <div>
+      <h2>¿Cuándo tomar tus shots?</h2>
+      <p class="lead">Shots de 2 onzas con ingredientes naturales. Agítalo fuerte siempre: lo que se asienta en el fondo es la fruta pura, no un residuo.</p>
+      <div class="when">
+        <div class="a"><small>En ayunas, a primera hora</small><h3>Cúrcuma y jengibre</h3><p>Para empezar el día como parte de tu rutina.</p></div>
+        <div class="b"><small>Antes de entrenar o a media tarde</small><h3>Betabel</h3><p>Para acompañar tu rutina de ejercicio.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="preguntas">
+  <div class="in">
+    <div><h2>Preguntas frecuentes</h2><p class="intro">¿Te quedó otra duda? Escríbenos al 998 896 3685.</p></div>
+    <div>
+      <details open><summary>¿Tienen servicio a domicilio?</summary><p>Sí, entregamos a domicilio en Cancún. Manda tu pedido y te confirmamos el día. (Zonas y costo de envío: por definir con Raíz Verde.)</p></details>
+      <details><summary>¿Cómo guardo las bolsitas?</summary><p>Se congelan. Cuando quieras tu licuado o jugo, vacías la bolsita en la licuadora con tu líquido favorito.</p></details>
+      <details><summary>¿De qué tamaño son los shots?</summary><p>Cada shot es de 2 onzas.</p></details>
+      <details><summary>¿Hacen jugos personalizados?</summary><p>Sí. Escribe en las notas del pedido qué frutas y verduras quieres en tus bolsitas.</p></details>
+      <details><summary>¿Dan asesorías?</summary><p>Sí, tenemos asesorías personalizadas. Pregúntanos por WhatsApp.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <div><span class="logo">Raíz Verde</span>Congelamos la frescura, conservamos los nutrientes.<br>Cancún, Quintana Roo</div>
+    <div>Pedidos por WhatsApp: <b>998 896 3685</b><br>TikTok: <a href="https://www.tiktok.com/@jennifer.can5">@jennifer.can5</a></div>
+    <div style="max-width:24em;font-size:13px;opacity:.8">Propuesta de diseño de ejemplo hecha por Juan Carlos García Zaragoza. Las fotos, los precios con * y las zonas de envío se cambian por los reales.</div>
+  </div>
+</footer>
+
+<button class="bar" data-go><span>Ver tu bolsita (<span class="cnt">0</span>)</span><span class="hand bt">$0</span></button>
+
+<script>
+{
+const WA = '529988963685';
+const cats = [
+ {k:'avena',l:'Avenas trasnochadas',img:'avena.jpg',d:'Avena, chía, leche de almendras y yogur griego. Cremosas, fresquitas y listas para tu desayuno.'},
+ {k:'bolsa',l:'Bolsitas para licuado',img:'bolsitas.jpg',d:'Fruta y verdura picada, lista para congelar. Vacías la bolsita en la licuadora y listo.'},
+ {k:'shot',l:'Shots',img:'shots.jpg',d:'Shots de 2 onzas para tu rutina: en ayunas o antes de entrenar.'},
+ {k:'jugo',l:'Jugos',img:'jugo.jpg',d:'Jugos naturales, sin complicaciones.'}
+];
+// real: precio visto en su TikTok; los demás son de muestra
+const items = [
+ {id:'a1',c:'avena',n:'Plátano y crema de cacahuate',d:'Con plátano, crema de cacahuate y nueces.',p:65},
+ {id:'a2',c:'avena',n:'Frutos rojos y avellana',d:'Con avellana, almendras y frutos rojos.',p:65},
+ {id:'a3',c:'avena',n:'Avena Kids',d:'Pensada para los pequeños de la casa, con yogur natural y fruta.',p:55,real:1},
+ {id:'a4',c:'avena',n:'Paquete Kids x3',d:'Tres avenas Kids para la semana.',p:135,real:1,flag:'ahorras $30'},
+ {id:'b1',c:'bolsa',n:'Bolsitas verdes x7',d:'Espinaca, piña, apio y manzana. Una semana de licuados.',p:320},
+ {id:'b2',c:'bolsa',n:'Bolsitas frutos rojos x7',d:'Fresa, zarzamora y plátano para tus mañanas.',p:340},
+ {id:'b3',c:'bolsa',n:'Bolsitas personalizadas x7',d:'Tú eliges las frutas y verduras; escríbelas en las notas.',p:360},
+ {id:'s1',c:'shot',n:'Cúrcuma y jengibre',d:'Ideal en ayunas, a primera hora.',p:35},
+ {id:'s2',c:'shot',n:'Betabel',d:'Antes de entrenar o a media tarde.',p:35},
+ {id:'s3',c:'shot',n:'Betabel con cúrcuma',d:'Pequeño en tamaño, grande en nutrientes.',p:38},
+ {id:'s4',c:'shot',n:'Paquete semanal de 7 shots',d:'Combina los sabores que quieras en las notas.',p:220,flag:'para toda la semana'},
+ {id:'j1',c:'jugo',n:'Berry Glow',d:'Jugo de frutos rojos.',p:60}
+];
+const cart = {};
+let cat = 'avena';
+const $ = s => document.querySelector(s);
+const money = n => '$' + n.toLocaleString('es-MX');
+function tabs(){
+  $('#tabs').innerHTML = cats.map(c=>`<button role="tab" id="t-${c.k}" aria-controls="panel" aria-selected="${c.k===cat}" tabindex="${c.k===cat?0:-1}" data-c="${c.k}">${c.l}</button>`).join('');
+  $('#panel').setAttribute('aria-labelledby','t-'+cat);
+}
+function panel(){
+  const c = cats.find(x=>x.k===cat);
+  $('#panel').innerHTML = `<div class="cathead"><img src="img/${c.img}" alt="" width="700" height="700"><div><h3>${c.l}</h3><p>${c.d}</p></div></div>
+  <ul class="list">${items.filter(i=>i.c===cat).map(i=>`<li>
+    <div><h4>${i.n}${i.flag?`<span class="flag">${i.flag}</span>`:''}</h4><p>${i.d}</p></div>
+    <span class="price">${money(i.p)}${i.real?'':'<small>*</small>'}</span>
+    <span class="qty${cart[i.id]?' on':''}"><button data-m="${i.id}" aria-label="Quitar ${i.n}">−</button><output aria-live="polite">${cart[i.id]||0}</output><button data-p="${i.id}" aria-label="Agregar ${i.n}">+</button></span>
+  </li>`).join('')}</ul>`;
+}
+function summary(){
+  const ls = items.filter(i=>cart[i.id]);
+  const total = ls.reduce((s,i)=>s+i.p*cart[i.id],0);
+  const n = ls.reduce((s,i)=>s+cart[i.id],0);
+  $('#lines').innerHTML = ls.map(i=>`<li><span>${cart[i.id]} × ${i.n}</span><span>${money(i.p*cart[i.id])}</span></li>`).join('');
+  $('#empty').hidden = ls.length>0;
+  $('#count').textContent = n ? (n===1?'1 producto':n+' productos') : 'vacía';
+  $('#tot').textContent = money(total);
+  document.querySelectorAll('.cnt').forEach(e=>e.textContent=n);
+  $('.bt').textContent = money(total);
+  return {ls,total};
+}
+function bump(){document.querySelectorAll('.cnt').forEach(e=>{e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')})}
+function save(){try{localStorage.setItem('rv-cart',JSON.stringify(cart))}catch(e){}}
+try{Object.assign(cart,JSON.parse(localStorage.getItem('rv-cart')||'{}'))}catch(e){}
+for(const k in cart) if(!items.some(i=>i.id===k)) delete cart[k];
+function go(k){cat=k;tabs();panel();}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)go(b.dataset.c)});
+$('#tabs').addEventListener('keydown',e=>{
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  const k=cats.findIndex(c=>c.k===cat);
+  go(cats[(k+(e.key==='ArrowRight'?1:cats.length-1))%cats.length].k);
+  $('#tabs [aria-selected=true]').focus();
+});
+$('#panel').addEventListener('click',e=>{
+  const p=e.target.closest('[data-p]'),m=e.target.closest('[data-m]');
+  let id;
+  if(p){id=p.dataset.p;cart[id]=(cart[id]||0)+1;bump();}
+  else if(m&&cart[m.dataset.m]){id=m.dataset.m;cart[id]--;if(!cart[id])delete cart[id];}
+  else return;
+  save();panel();summary();
+  const again=document.querySelector(`[data-${p?'p':'m'}="${id}"]`); if(again) again.focus();
+});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{$('#pedido').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#nom').focus({preventScroll:true}),500)}));
+$('#f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const {ls,total}=summary(), nom=$('#nom').value.trim(), dir=$('#dir').value.trim();
+  const err = !ls.length?'Tu bolsita está vacía: agrega al menos un producto.':!nom?'Escribe tu nombre para saber de quién es el pedido.':!dir?'Escribe tu dirección o colonia para la entrega.':'';
+  $('#err').textContent=err; if(err) return;
+  const nota=$('#nota').value.trim();
+  const msg = `Hola Raíz Verde 💚 quiero hacer un pedido:\n\n${ls.map(i=>`• ${cart[i.id]} × ${i.n} — ${money(i.p*cart[i.id])}`).join('\n')}\n\nTotal: ${money(total)}\nNombre: ${nom}\nEntrega: ${dir}\nCuándo: ${$('#dia').value}\nPago: ${$('#pago').value}${nota?'\nNotas: '+nota:''}`;
+  const pv=$('#prev'); pv.textContent=msg; pv.style.display='block';
+  const l=$('#link'); l.hidden=false; l.textContent='';
+  const a=document.createElement('a'); a.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`; a.target='_blank'; a.rel='noopener'; a.textContent='Abrir WhatsApp con este mensaje';
+  l.append('Así le llega tu pedido a Raíz Verde (998 896 3685). ', a);
+  a.focus();
+});
+tabs();panel();summary();
+}
+</script>
+</body>
+</html>

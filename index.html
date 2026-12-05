@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Propuestas de diseño · Juan Carlos García Zaragoza</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#111214;color:#f2f2f2;font:16px/1.6 Manrope,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(48px,8vw,100px) max(5vw,16px)}
+h1{font-size:clamp(36px,5vw,60px);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px}
+p{color:#b9bcc4;max-width:40em;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+a.card{display:block;padding:26px;border-radius:22px;text-decoration:none;color:#fff;background:var(--c);transition:transform .3s,box-shadow .3s}
+a.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -20px rgba(0,0,0,.7)}
+.card b{display:block;font-size:24px;letter-spacing:-.02em}
+.card span{opacity:.85}
+footer{margin-top:50px;color:#8a8e97;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Propuestas de diseño</h1>
+  <p>Ejemplos de páginas web hechos por Juan Carlos García Zaragoza para negocios de Mérida y Cancún. Son propuestas: menús, precios, horarios y textos son de muestra.</p>
+  <div class="grid">
+    <a class="card" style="--c:linear-gradient(135deg,#2a1a10,#7a4529)" href="kadus-cafe/"><b>Kadus Café</b><span>Cafetería · bistro</span></a>
+    <a class="card" style="--c:linear-gradient(135deg,#1f5a40,#d0312d)" href="ty-cafe/"><b>Tŷ Café</b><span>Cafetería de barrio</span></a>
+    <a class="card" style="--c:linear-gradient(135deg,#0a7c9c,#19c39a)" href="expert-fisio/"><b>Expert Fisio</b><span>Fisioterapia y rehabilitación</span></a>
+    <a class="card" style="--c:linear-gradient(135deg,#2346b0,#ff8a3d)" href="dra-vet/"><b>Dra Vet</b><span>Veterinaria</span></a>
+    <a class="card" style="--c:linear-gradient(135deg,#1f2a6b,#2e6b3f)" href="alivearte/"><b>AliveArte</b><span>Medicina regenerativa y terapia integral</span></a>
+    <a class="card" style="--c:linear-gradient(135deg,#0e2a45,#22b5a4)" href="dentista-hazael-rosado/"><b>Dentista Hazael Rosado</b><span>Consultorio dental</span></a>
+    <a class="card" style="--c:linear-gradient(135deg,#0d5a32,#f4a51c)" href="raiz-verde/"><b>Raíz Verde</b><span>Comida saludable a domicilio · Cancún</span></a>
+  </div>
+  <footer>Juan Carlos García Zaragoza · Páginas web en Mérida, Yucatán</footer>
+</div>
+</body>
+</html>

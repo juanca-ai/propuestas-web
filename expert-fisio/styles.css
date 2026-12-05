@@ -1,0 +1,113 @@
+/* VOICE everyday clínico y cálido
+   IDEA una columna que se alinea: la rehabilitación hecha imagen
+   PICTURE columna vertebral 3D curvada que se endereza con el scroll
+   COLOUR fondo #f3fbfa, tinta #0b2530, azul petróleo #0a6b8a, menta #19c39a, coral suave
+   TYPE Manrope 800 + Manrope
+   LAYOUT hero en dos columnas: texto y columna 3D; tarjetas de vidrio sobre malla de color */
+:root{--bg:#f3fbfa;--ink:#0b2530;--ink2:#3d5862;--mute:#6a8590;--accent:#0a7c9c;--accent-2:#19c39a;--glass:rgba(255,255,255,.55);--gline:rgba(255,255,255,.8);--line:rgba(11,37,48,.1)}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.04;margin:0}
+em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.note{color:var(--mute);font-size:13.5px}
+.mesh{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.mesh i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(80px);opacity:.55;animation:drift 24s ease-in-out infinite alternate}
+.mesh .b1{background:#9fe3d6;left:-15vmax;top:-20vmax}
+.mesh .b2{background:#b9dcff;right:-20vmax;top:10vh;animation-delay:-8s}
+.mesh .b3{background:#ffd9c7;left:20vw;bottom:-30vmax;animation-delay:-16s;opacity:.45}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid var(--gline);box-shadow:0 20px 50px -25px rgba(11,60,80,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 26px;border-radius:16px;border:0;background:linear-gradient(135deg,var(--accent),#0aa3a0);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 14px 30px -12px rgba(10,124,156,.7)}
+.btn:hover{box-shadow:0 20px 40px -12px rgba(10,124,156,.85)}
+.btn-glass{background:var(--glass);color:var(--ink);border:1px solid var(--gline);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:none}
+.btn-sm{padding:10px 18px;font-size:14px;border-radius:12px}
+
+.nav{position:fixed;top:12px;left:0;right:0;z-index:1000}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav .nav-in{max-width:1160px;padding:10px 12px 10px 20px;border-radius:20px;border:1px solid transparent;transition:background .4s,border-color .4s,box-shadow .4s}
+.nav.is-solid .nav-in{background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-color:var(--gline);box-shadow:0 10px 30px -20px rgba(11,60,80,.4)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.02em}
+.mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));position:relative}
+.mark::after{content:"";position:absolute;left:11px;top:5px;width:4px;height:16px;border-radius:2px;background:#fff;box-shadow:-5px 3px 0 -1px #fff,5px 3px 0 -1px #fff}
+.nav-links{display:flex;align-items:center;gap:26px;font-weight:600;font-size:15px}
+.nav-links a:not(.btn){text-decoration:none;opacity:.8}
+.nav-links a:not(.btn):hover{opacity:1}
+
+.hero{min-height:100svh;display:flex;align-items:center;padding-block:120px 60px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--gline);font-size:14px;margin:0 0 26px}
+.stars{color:#f5a524;letter-spacing:1px}
+h1{font-size:clamp(46px,6.6vw,96px);font-weight:800;margin-bottom:24px}
+.lead{font-size:clamp(17px,1.4vw,20px);color:var(--ink2);max-width:30em;margin:0 0 32px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-visual{position:relative;height:min(78svh,720px)}
+.chip{position:absolute;padding:12px 16px;border-radius:16px;display:flex;flex-direction:column;font-size:13px;color:var(--ink2);z-index:2}
+.chip b{color:var(--ink);font-size:16px}
+.c1{left:2%;top:22%;animation:bob 6s ease-in-out infinite}
+.c2{right:4%;bottom:18%;animation:bob 7s ease-in-out -3s infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+
+.strip{padding-block:20px;border-block:1px solid var(--line);font-weight:700;font-size:clamp(18px,2vw,24px);color:var(--accent)}
+.strip span::after{content:"+";margin-left:2.5rem;color:var(--accent-2)}
+
+.sec{padding-block:clamp(80px,10vw,140px)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:44px}
+h2{font-size:clamp(36px,4.8vw,64px);font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{position:relative;padding:30px;border-radius:26px}
+.card svg{width:48px;height:48px;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-bottom:22px;padding:8px;border-radius:14px;background:rgba(25,195,154,.14);box-sizing:content-box}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{margin:0;color:var(--ink2)}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative}
+.steps::before{content:"";position:absolute;top:28px;left:28px;right:calc(25% - 10px);height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.steps li{position:relative}
+.steps span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--accent-2);font-weight:800;font-size:20px;color:var(--accent);margin-bottom:20px;position:relative}
+.steps h3{font-size:21px;margin-bottom:6px}
+.steps p{margin:0;color:var(--ink2)}
+
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.faq{display:grid;gap:12px}
+details{border-radius:18px;padding:0 22px}
+summary{cursor:pointer;list-style:none;padding:20px 30px 20px 0;font-weight:700;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:16px;font-size:26px;color:var(--accent);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--ink2)}
+
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.book h2{margin-bottom:12px}
+.hours{width:100%;border-collapse:collapse;margin:24px 0 8px;font-size:17px}
+.hours th{text-align:left;font-weight:600;padding:13px 0;border-bottom:1px solid var(--line)}
+.hours td{text-align:right;white-space:nowrap;padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
+.phone{font-weight:700;font-size:20px;margin-top:22px}
+.phone a{color:var(--accent);text-decoration:none}
+.form-card{padding:32px;border-radius:28px}
+.form-card label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.form-card label:first-child{margin-top:0}
+.form-card input,.form-card textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.8);font-size:16px;resize:vertical}
+.form-card input:focus,.form-card textarea:focus{outline:2px solid var(--accent-2);outline-offset:1px}
+.form-card .btn{width:100%;margin-top:22px}
+.form-ok{color:var(--accent-2);padding:24px 0}
+.form-ok strong{display:block;color:var(--ink);font-size:20px}
+
+.foot{padding-block:50px 100px;border-top:1px solid var(--line)}
+.foot-in{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.foot p{margin:0;color:var(--ink2)}
+
+@media(max-width:960px){
+  .hero{padding-top:100px}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-visual{height:62svh;order:-1;margin-bottom:-6svh}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+  .steps::before{display:none}
+  .faq-grid,.book{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .hero-visual{height:48svh}
+  .c1{top:8%}.c2{bottom:12%}
+  .form-card{padding:22px}
+  .nav .nav-in{margin-inline:12px;width:auto}
+}
