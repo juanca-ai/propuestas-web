@@ -80,7 +80,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
 .tag p{font-size:14px;color:var(--soft);line-height:1.35}
 .tag strong{display:block;color:var(--ink);font-size:16px;font-weight:600}
 .tag .price{font-family:"Bricolage Grotesque";font-size:22px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
-@media (max-width:860px){.hero .in{grid-template-columns:1fr}.shot{aspect-ratio:4/3.4}}
+@media (max-width:1000px){.hero .in{grid-template-columns:1fr}.shot{aspect-ratio:4/3.2}.hero h1{max-width:14em}}
 
 /* facts strip */
 .facts{border-block:1px solid var(--line)}
@@ -250,8 +250,8 @@ footer a{color:#EDEBE6}
       <h1>Tu casa en Veracruz, al precio justo y sin decidir a ciegas.</h1>
       <p class="lead">Soy Santiago Guerrero Lomas, asesor inmobiliario independiente. Te ayudo a comprar, vender o rentar casas y departamentos en Costa de Oro, Boca del Río y la Riviera Veracruzana, desde la primera visita hasta que recibes las llaves.</p>
       <form class="find" id="find" aria-label="Buscar propiedad">
-        <label>Quiero<select name="op"><option value="all">Comprar o rentar</option><option value="Venta">Comprar</option><option value="Renta">Rentar</option><option value="Preventa">Preventa</option></select></label>
-        <label>Tipo<select name="ty"><option value="all">Casa o depto.</option><option value="casa">Casa</option><option value="depto">Departamento</option></select></label>
+        <label>Quiero<select name="op"><option value="all">Todo</option><option value="Venta">Comprar</option><option value="Renta">Rentar</option><option value="Preventa">Preventa</option></select></label>
+        <label>Tipo<select name="ty"><option value="all">Todo</option><option value="casa">Casa</option><option value="depto">Departamento</option></select></label>
         <label>Zona<select name="z"><option value="">Todas</option><option value="costa">Costa de Oro</option><option value="boca">Boca del Río</option><option value="riviera">Riviera Veracruzana</option></select></label>
         <button type="submit">Buscar</button>
       </form>
