@@ -63,8 +63,15 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
 .hero .in{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,72px);align-items:center}
 .hero h1{font-size:clamp(42px,5.6vw,76px);letter-spacing:-.035em;line-height:.98}
 .hero .lead{margin-top:24px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.promo{margin-top:30px;display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--soft);max-width:30em}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.find{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr) auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;gap:4px;box-shadow:0 14px 30px -24px rgba(28,33,36,.6)}
+.find label{display:flex;flex-direction:column;padding:6px 12px;font-size:13px;color:var(--soft);border-radius:10px}
+.find label+label{border-left:1px solid var(--mucar)}
+.find select{border:0;background:none;font:600 15px "Public Sans";color:var(--ink);padding:2px 0;margin-left:-3px;cursor:pointer;min-height:28px}
+.find button{border:0;border-radius:11px;background:var(--ink);color:var(--paper);font-weight:600;padding:0 22px;min-height:52px}
+.find button:hover{background:var(--gulf)}
+@media (max-width:560px){.find{grid-template-columns:1fr 1fr}.find label:nth-child(3){border-left:0}.find button{grid-column:1/-1}}
+.promo{margin-top:24px;display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--soft);max-width:30em}
 .promo svg{flex:none;width:22px;height:22px;color:var(--gulf);margin-top:1px}
 .promo b{color:var(--ink);font-weight:600}
 .shot{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/4.4;background:var(--mucar)}
@@ -111,6 +118,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
 }
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
 .chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;min-height:40px;padding:0 16px;font-size:15px}
+.sep{width:1px;height:26px;background:var(--line);margin-inline:6px}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .count{margin-left:auto;font-size:15px;color:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px;margin-top:28px}
@@ -241,11 +249,16 @@ footer a{color:#EDEBE6}
     <div>
       <h1>Tu casa en Veracruz, al precio justo y sin decidir a ciegas.</h1>
       <p class="lead">Soy Santiago Guerrero Lomas, asesor inmobiliario independiente. Te ayudo a comprar, vender o rentar casas y departamentos en Costa de Oro, Boca del Río y la Riviera Veracruzana, desde la primera visita hasta que recibes las llaves.</p>
+      <form class="find" id="find" aria-label="Buscar propiedad">
+        <label>Quiero<select name="op"><option value="all">Comprar o rentar</option><option value="Venta">Comprar</option><option value="Renta">Rentar</option><option value="Preventa">Preventa</option></select></label>
+        <label>Tipo<select name="ty"><option value="all">Casa o depto.</option><option value="casa">Casa</option><option value="depto">Departamento</option></select></label>
+        <label>Zona<select name="z"><option value="">Todas</option><option value="costa">Costa de Oro</option><option value="boca">Boca del Río</option><option value="riviera">Riviera Veracruzana</option></select></label>
+        <button type="submit">Buscar</button>
+      </form>
+      <p class="promo"><svg aria-hidden="true"><use href="#ok"/></svg><span><b>La primera asesoría y las visitas a propiedades no tienen costo.</b> Te digo con números si el precio que te piden es razonable para la zona.</span></p>
       <div class="ctas">
         <a class="btn btn-wa js-wa" href="#" data-msg="Hola Santiago, quiero agendar una asesoría sin costo."><svg aria-hidden="true"><use href="#wa"/></svg>Agenda tu asesoría</a>
-        <a class="btn btn-line" href="#propiedades">Ver propiedades</a>
       </div>
-      <p class="promo"><svg aria-hidden="true"><use href="#ok"/></svg><span><b>La primera asesoría y las visitas a propiedades no tienen costo.</b> Te digo con números si el precio que te piden es razonable para la zona.</span></p>
     </div>
     <figure class="shot" style="margin:0">
       <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1400&q=78&auto=format&fit=crop" alt="Casa de dos plantas con alberca (foto de muestra)" fetchpriority="high">
@@ -287,11 +300,14 @@ footer a{color:#EDEBE6}
       </div>
     </div>
 
-    <div class="bar" role="group" aria-label="Filtrar por tipo">
+    <div class="bar" role="group" aria-label="Filtrar por tipo y operación">
       <button class="chip" data-type="all" aria-pressed="true">Todo</button>
       <button class="chip" data-type="casa" aria-pressed="false">Casas</button>
       <button class="chip" data-type="depto" aria-pressed="false">Departamentos</button>
-      <button class="chip" data-type="renta" aria-pressed="false">En renta</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="chip" data-op="Venta" aria-pressed="false">Venta</button>
+      <button class="chip" data-op="Renta" aria-pressed="false">Renta</button>
+      <button class="chip" data-op="Preventa" aria-pressed="false">Preventa</button>
       <span class="count" aria-live="polite"></span>
     </div>
 
@@ -405,30 +421,33 @@ document.querySelectorAll(".js-wa").forEach(a=>{a.href=wa(a.dataset.msg);a.targe
 
 const U=id=>`https://images.unsplash.com/photo-${id}?w=900&q=72&auto=format&fit=crop`;
 const P=[
- {t:"Departamento con vista al mar",z:"costa",ty:"depto",op:"Venta",p:2890000,rec:2,ban:2,m2:96,img:"1600210492486-724fe5c67fb0"},
- {t:"Departamento a dos cuadras de la playa",z:"costa",ty:"depto",op:"Venta",p:1850000,rec:2,ban:1,m2:74,img:"1545324418-cc1a3fa10c00"},
- {t:"Departamento amueblado",z:"costa",ty:"depto",op:"Renta",p:14500,rec:2,ban:2,m2:82,img:"1502672260266-1c1ef2d93688"},
- {t:"Casa en fraccionamiento cerrado",z:"boca",ty:"casa",op:"Venta",p:2450000,rec:3,ban:2.5,m2:160,img:"1494526585095-c41746248156"},
- {t:"Casa de una planta cerca de plazas",z:"boca",ty:"casa",op:"Venta",p:1620000,rec:2,ban:1,m2:105,img:"1600566753190-17f0baa2a6c3"},
- {t:"Departamento nuevo con amenidades",z:"boca",ty:"depto",op:"Preventa",p:2190000,rec:2,ban:2,m2:88,img:"1600607687939-ce8a6c25118c"},
- {t:"Casa con alberca en privada",z:"riviera",ty:"casa",op:"Venta",p:2750000,rec:3,ban:3,m2:210,img:"1564013799919-ab600027ffc6"},
- {t:"Casa de dos plantas en preventa",z:"riviera",ty:"casa",op:"Preventa",p:2380000,rec:3,ban:2.5,m2:175,img:"1600047509807-ba8f99d2cdde"},
- {t:"Departamento junto al campo de golf",z:"riviera",ty:"depto",op:"Venta",p:1980000,rec:2,ban:2,m2:90,img:"1522708323590-d24dbb6b0267"}
+ {t:"Departamento con vista al mar",z:"costa",ty:"depto",op:"Venta",p:2890000,rec:2,ban:2,m2:96,img:"1600210492486-724fe5c67fb0",col:"Costa de Oro",est:1},
+ {t:"Departamento a dos cuadras de la playa",z:"costa",ty:"depto",op:"Venta",p:1850000,rec:2,ban:1,m2:74,img:"1545324418-cc1a3fa10c00",col:"Playa de Oro",est:1},
+ {t:"Departamento amueblado",z:"costa",ty:"depto",op:"Renta",p:14500,rec:2,ban:2,m2:82,img:"1502672260266-1c1ef2d93688",col:"Costa de Oro",est:1},
+ {t:"Casa en fraccionamiento cerrado",z:"boca",ty:"casa",op:"Venta",p:2450000,rec:3,ban:2.5,m2:160,img:"1494526585095-c41746248156",col:"Fracc. Floresta",est:2},
+ {t:"Casa de una planta cerca de plazas",z:"boca",ty:"casa",op:"Venta",p:1620000,rec:2,ban:1,m2:105,img:"1600566753190-17f0baa2a6c3",col:"Col. Ylang Ylang",est:2},
+ {t:"Departamento nuevo con amenidades",z:"boca",ty:"depto",op:"Preventa",p:2190000,rec:2,ban:2,m2:88,img:"1600607687939-ce8a6c25118c",col:"Boca del Río centro",est:1},
+ {t:"Casa con alberca en privada",z:"riviera",ty:"casa",op:"Venta",p:2750000,rec:3,ban:3,m2:210,img:"1564013799919-ab600027ffc6",col:"Punta Tiburón",est:2},
+ {t:"Casa de dos plantas en preventa",z:"riviera",ty:"casa",op:"Preventa",p:2380000,rec:3,ban:2.5,m2:175,img:"1600047509807-ba8f99d2cdde",col:"Lomas de la Rioja",est:2},
+ {t:"Departamento junto al campo de golf",z:"riviera",ty:"depto",op:"Venta",p:1980000,rec:2,ban:2,m2:90,img:"1522708323590-d24dbb6b0267",col:"El Conchal",est:1}
 ];
 const ZN={costa:"Costa de Oro",boca:"Boca del Río",riviera:"Riviera Veracruzana"};
 const money=n=>"$"+n.toLocaleString("es-MX");
-let zone=null,type="all";
+let zone=null,type="all",op="all";
 const grid=document.getElementById("grid"),count=document.querySelector(".count");
 document.querySelectorAll(".zone[data-zone]").forEach(b=>{
   const n=P.filter(p=>p.z===b.dataset.zone).length;
   b.querySelector(".n").textContent=n+(n===1?" propiedad":" propiedades");
   b.addEventListener("click",()=>{zone=zone===b.dataset.zone?null:b.dataset.zone;render()});
 });
-document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{type=c.dataset.type;render()}));
+document.querySelectorAll(".chip[data-type]").forEach(c=>c.addEventListener("click",()=>{type=c.dataset.type;render()}));
+document.querySelectorAll(".chip[data-op]").forEach(c=>c.addEventListener("click",()=>{op=op===c.dataset.op?"all":c.dataset.op;render()}));
+document.getElementById("find").addEventListener("submit",e=>{e.preventDefault();const f=e.target;op=f.op.value;type=f.ty.value;zone=f.z.value||null;render();document.getElementById("propiedades").scrollIntoView()});
 function render(){
   document.querySelectorAll(".zone[data-zone]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.zone===zone));
-  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.type===type));
-  const list=P.filter(p=>(!zone||p.z===zone)&&(type==="all"||(type==="renta"?p.op==="Renta":p.ty===type)));
+  document.querySelectorAll(".chip[data-type]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.type===type));
+  document.querySelectorAll(".chip[data-op]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.op===op));
+  const list=P.filter(p=>(!zone||p.z===zone)&&(type==="all"||p.ty===type)&&(op==="all"||p.op===op));
   count.textContent=`${list.length} ${list.length===1?"propiedad":"propiedades"}${zone?" en "+ZN[zone]:""}`;
   grid.innerHTML=list.length?list.map(p=>`
    <article class="prop">
@@ -436,8 +455,8 @@ function render(){
      <div class="bd">
        <div class="pr">${money(p.p)}${p.op==="Renta"?" <small>al mes</small>":""}</div>
        <h3>${p.t}</h3>
-       <div class="where">${ZN[p.z]}</div>
-       <div class="specs"><span><b>${p.rec}</b> rec.</span><span><b>${p.ban}</b> baños</span><span><b>${p.m2}</b> m²</span></div>
+       <div class="where">${p.ty==="casa"?"Casa":"Departamento"} en ${p.col}, ${ZN[p.z]}</div>
+       <div class="specs"><span><b>${p.rec}</b> rec.</span><span><b>${p.ban}</b> baños</span><span><b>${p.m2}</b> m²</span><span><b>${p.est}</b> estac.</span></div>
        <a class="ask" target="_blank" rel="noopener" href="${wa(`Hola Santiago, me interesa: ${p.t} en ${ZN[p.z]} (${money(p.p)}). ¿Sigue disponible?`)}"><svg aria-hidden="true"><use href="#wa"/></svg>Preguntar por esta</a>
      </div>
    </article>`).join(""):`<p class="empty">No tengo propiedades de este tipo en esta zona por ahora. <a href="${wa("Hola Santiago, busco algo en "+(zone?ZN[zone]:"Veracruz")+". ¿Me avisas si entra algo?")}" target="_blank" rel="noopener">Pídeme que te avise cuando entre una</a>.</p>`;
