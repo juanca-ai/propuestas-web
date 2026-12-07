@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Santiago Guerrero Lomas · Asesor inmobiliario en Veracruz y Boca del Río</title>
+<meta name="description" content="Casas y departamentos en Costa de Oro, Boca del Río y la Riviera Veracruzana. Asesoría y visitas sin costo, apoyo con crédito Infonavit, Fovissste o bancario.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* IDEA: el asesor que conoce la costa tramo por tramo. Lo memorable es la franja de costa:
+   Centro → Costa de Oro → Boca del Río → Riviera, que filtra el inventario por zona.
+   COLOR (neutros, como pidió el cliente): papel #F6F5F2, piedra múcar #DCD8D0 (la piedra coralina del centro de Veracruz),
+   basalto #1C2124 para texto, gris malecón #5F666A, golfo #2F5D62 como único acento.
+   TYPE: Bricolage Grotesque en titulares, Public Sans en texto. Precios con cifras tabulares. */
+:root{
+  --paper:#F6F5F2;--mucar:#DCD8D0;--mucar2:#ECE9E3;--ink:#1C2124;--soft:#5F666A;--gulf:#2F5D62;--gulf2:#24494D;--line:#CFCAC1;--wa:#1F8F4E;
+  --r:14px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:650;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gulf);outline-offset:3px;border-radius:6px}
+.in{max-width:1200px;margin:0 auto;padding-inline:max(5vw,18px)}
+.lead{font-size:19px;color:var(--soft);max-width:36em}
+section{padding-block:clamp(64px,9vw,120px)}
+
+.demo{background:var(--ink);color:#E9E7E2;font-size:14px;text-align:center;padding:8px 16px}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-bottom-color:var(--line)}
+header .in{display:flex;align-items:center;gap:28px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Bricolage Grotesque";font-weight:700;font-size:19px;letter-spacing:-.02em;line-height:1.1}
+.brand .mk{width:36px;height:36px;border-radius:9px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:15px;letter-spacing:0}
+.brand small{display:block;font:500 13px/1.2 "Public Sans";color:var(--soft);letter-spacing:0}
+header nav{display:flex;gap:24px;margin-left:auto;font-size:15px;font-weight:500}
+header nav a{text-decoration:none;color:var(--soft)}
+header nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#18763F}
+.btn-line{border-color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+header .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media (max-width:900px){header nav{display:none}header .btn{margin-left:auto}}
+@media (max-width:420px){.brand small{display:none}header .btn span{display:none}header .btn{padding:0 12px}}
+
+/* hero */
+.hero{padding-block:clamp(36px,5vw,64px) clamp(56px,7vw,96px)}
+.hero .in{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,76px);letter-spacing:-.035em;line-height:.98}
+.hero .lead{margin-top:24px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.promo{margin-top:30px;display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--soft);max-width:30em}
+.promo svg{flex:none;width:22px;height:22px;color:var(--gulf);margin-top:1px}
+.promo b{color:var(--ink);font-weight:600}
+.shot{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/4.4;background:var(--mucar)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:16px;right:16px;bottom:16px;background:var(--paper);border-radius:14px;padding:14px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;box-shadow:0 18px 40px -22px rgba(28,33,36,.55)}
+.tag p{font-size:14px;color:var(--soft);line-height:1.35}
+.tag strong{display:block;color:var(--ink);font-size:16px;font-weight:600}
+.tag .price{font-family:"Bricolage Grotesque";font-size:22px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:860px){.hero .in{grid-template-columns:1fr}.shot{aspect-ratio:4/3.4}}
+
+/* facts strip */
+.facts{border-block:1px solid var(--line)}
+.facts .in{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts div{padding:26px 22px 26px 0}
+.facts div+div{padding-left:22px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:"Bricolage Grotesque";font-size:28px;font-weight:650;letter-spacing:-.02em}
+.facts span{font-size:15px;color:var(--soft)}
+@media (max-width:760px){.facts .in{grid-template-columns:1fr 1fr}.facts div:nth-child(3){padding-left:0;border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* inventory */
+#propiedades{background:var(--mucar2)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+.head .lead{margin-top:14px}
+.coast{margin-top:44px;position:relative}
+.coast svg.line{position:absolute;left:0;right:0;top:0;width:100%;height:80px;pointer-events:none}
+.zones{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.zone{position:relative;text-align:left;background:none;border:0;padding:64px 18px 18px 0;border-radius:0}
+.zone .dot{position:absolute;top:30px;left:0;width:18px;height:18px;border-radius:50%;background:var(--paper);border:2px solid var(--gulf);transition:transform .2s,background .2s}
+.zone b{display:block;font-family:"Bricolage Grotesque";font-size:22px;font-weight:650;letter-spacing:-.015em;line-height:1.15}
+.zone span{font-size:14px;color:var(--soft)}
+.zone:hover .dot{transform:scale(1.25)}
+.zone[aria-pressed=true] .dot{background:var(--gulf);transform:scale(1.35);box-shadow:0 0 0 6px color-mix(in srgb,var(--gulf) 18%,transparent)}
+.zone[aria-pressed=true] b{color:var(--gulf)}
+.zone.ref{cursor:default}
+.zone.ref .dot{border-color:var(--soft);border-style:dashed}
+.sea{position:absolute;left:0;right:0;top:39px;height:2px}
+@media (max-width:760px){
+  .coast{margin-inline:calc(-1*max(5vw,18px))}
+  .zones{grid-template-columns:repeat(4,minmax(150px,1fr));overflow-x:auto;padding-inline:max(5vw,18px);scroll-snap-type:x mandatory;scrollbar-width:none}
+  .zones::-webkit-scrollbar{display:none}
+  .zone{scroll-snap-align:start}
+  .coast svg.line{display:none}
+  .zone::before{content:"";position:absolute;top:38px;left:0;right:0;height:2px;background:var(--gulf);opacity:.35}
+}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;min-height:40px;padding:0 16px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.count{margin-left:auto;font-size:15px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px;margin-top:28px}
+.prop{background:var(--paper);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.prop .ph{position:relative;aspect-ratio:4/3;background:var(--mucar)}
+.prop .ph img{width:100%;height:100%;object-fit:cover}
+.prop .op{position:absolute;top:12px;left:12px;background:var(--paper);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.prop .op.renta{background:var(--gulf);color:#fff}
+.prop .op.preventa{background:var(--ink);color:var(--paper)}
+.prop .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prop .pr{font-family:"Bricolage Grotesque";font-size:26px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.prop .pr small{font:500 15px "Public Sans";color:var(--soft)}
+.prop .where{font-size:15px;color:var(--soft)}
+.specs{display:flex;gap:18px;font-size:14px;color:var(--soft);margin-top:6px;padding-top:12px;border-top:1px solid var(--mucar)}
+.specs b{color:var(--ink);font-weight:600}
+.prop .ask{margin-top:14px;align-self:flex-start;font-size:15px;font-weight:600;color:var(--wa);text-decoration:none;display:inline-flex;gap:8px;align-items:center;min-height:40px}
+.prop .ask:hover{text-decoration:underline;text-underline-offset:4px}
+.prop .ask svg{width:18px;height:18px}
+.empty{grid-column:1/-1;padding:40px;border:1px dashed var(--line);border-radius:var(--r);text-align:center;color:var(--soft)}
+.note{margin-top:22px;font-size:14px;color:var(--soft)}
+
+/* services */
+.svc{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:start}
+.svc ul{list-style:none;margin:0;padding:0}
+.svc li{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.svc li:last-child{border-bottom:1px solid var(--line)}
+.svc li h3{font-size:20px}
+.svc li p{color:var(--soft)}
+@media (max-width:860px){.svc{grid-template-columns:1fr}.svc li{grid-template-columns:1fr;gap:6px}}
+
+/* process */
+#proceso{background:var(--ink);color:#EDEBE6}
+#proceso .lead{color:#AEB3B5}
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid #3A4144;padding-top:20px}
+.steps li::before{content:counter(s);display:block;font-family:"Bricolage Grotesque";font-size:44px;font-weight:600;color:#8FB3B6;line-height:1;margin-bottom:16px}
+.steps h3{font-size:20px;margin-bottom:8px}
+.steps p{color:#AEB3B5;font-size:16px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:22px;background:var(--mucar);display:grid;place-items:center;text-align:center;color:var(--soft);font-size:15px;padding:30px;border:1px dashed #B9B3A8}
+.portrait b{display:block;font-family:"Bricolage Grotesque";font-size:64px;color:var(--ink);opacity:.18;line-height:1}
+.about p+p{margin-top:16px}
+.about .lead{margin-top:22px}
+.creds{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
+.creds li{display:flex;gap:14px;align-items:flex-start}
+.creds svg{flex:none;width:22px;height:22px;color:var(--gulf);margin-top:2px}
+@media (max-width:860px){.about{grid-template-columns:1fr}.portrait{aspect-ratio:16/10}}
+
+/* credit band */
+.credit{background:var(--mucar)}
+.credit .in{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.credit .tags{display:flex;flex-wrap:wrap;gap:10px}
+.credit .tags span{background:var(--paper);border-radius:999px;padding:10px 18px;font-weight:600}
+@media (max-width:760px){.credit .in{grid-template-columns:1fr}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;position:relative;font-family:"Bricolage Grotesque";font-size:21px;font-weight:600;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{padding:0 0 22px;color:var(--soft);max-width:38em}
+@media (max-width:860px){.faq{grid-template-columns:1fr}}
+
+/* contact */
+#contacto{background:var(--gulf);color:#fff}
+#contacto .in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,80px);align-items:start}
+#contacto .lead{color:#D3E1E2}
+#contacto .btn-wa{background:#fff;color:var(--gulf2);margin-top:30px}
+#contacto .btn-wa:hover{background:#E9F0F0}
+.cinfo{display:grid;gap:22px;font-size:16px}
+.cinfo div{border-top:1px solid rgba(255,255,255,.25);padding-top:14px}
+.cinfo dt{color:#BCD0D1;font-size:14px}
+.cinfo dd{margin:2px 0 0}
+.cinfo a{text-underline-offset:3px}
+@media (max-width:860px){#contacto .in{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#AEB3B5;font-size:14px;padding-block:28px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+footer a{color:#EDEBE6}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -10px rgba(0,0,0,.5);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+.fab.on{opacity:1;transform:none;pointer-events:auto}
+.fab svg{width:28px;height:28px}
+
+/* one orchestrated moment: the hero arrives */
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.hero .lead,.hero .ctas,.hero .promo{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero .lead{animation-delay:.08s}.hero .ctas{animation-delay:.16s}.hero .promo{animation-delay:.24s}
+  .shot img{animation:settle 1.4s cubic-bezier(.2,.7,.2,1) both}
+  .tag{animation:up .7s .5s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes up{from{opacity:0;transform:translateY(18px)}}
+  @keyframes settle{from{transform:scale(1.08)}}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<div class="demo">Propuesta de diseño para Santiago Guerrero Lomas. Las propiedades, fotos y precios son de muestra.</div>
+
+<header id="top">
+  <div class="in">
+    <a class="brand" href="#top" aria-label="Santiago Guerrero, inicio"><span class="mk" aria-hidden="true">SG</span><span>Santiago Guerrero<small>Asesor inmobiliario · Veracruz</small></span></a>
+    <nav aria-label="Secciones">
+      <a href="#propiedades">Propiedades</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Cómo trabajo</a>
+      <a href="#dudas">Dudas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-wa js-wa" href="#" data-msg="Hola Santiago, vi tu página y me interesa una propiedad."><svg aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="in">
+    <div>
+      <h1>Tu casa en Veracruz, al precio justo y sin decidir a ciegas.</h1>
+      <p class="lead">Soy Santiago Guerrero Lomas, asesor inmobiliario independiente. Te ayudo a comprar, vender o rentar casas y departamentos en Costa de Oro, Boca del Río y la Riviera Veracruzana, desde la primera visita hasta que recibes las llaves.</p>
+      <div class="ctas">
+        <a class="btn btn-wa js-wa" href="#" data-msg="Hola Santiago, quiero agendar una asesoría sin costo."><svg aria-hidden="true"><use href="#wa"/></svg>Agenda tu asesoría</a>
+        <a class="btn btn-line" href="#propiedades">Ver propiedades</a>
+      </div>
+      <p class="promo"><svg aria-hidden="true"><use href="#ok"/></svg><span><b>La primera asesoría y las visitas a propiedades no tienen costo.</b> Te digo con números si el precio que te piden es razonable para la zona.</span></p>
+    </div>
+    <figure class="shot" style="margin:0">
+      <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1400&q=78&auto=format&fit=crop" alt="Casa de dos plantas con alberca (foto de muestra)" fetchpriority="high">
+      <figcaption class="tag">
+        <p><strong>Casa con alberca en privada</strong>Riviera Veracruzana · 3 recámaras</p>
+        <span class="price">$2,750,000</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="facts" aria-label="En números">
+  <div class="in">
+    <div><b>20</b><span>clientes atendidos</span></div>
+    <div><b>EC0110.02</b><span>certificación en comercialización de inmuebles</span></div>
+    <div><b>$1.5 a $3 MDP</b><span>rango en el que más trabajo</span></div>
+    <div><b>9 a 20 h</b><span>horario de atención por WhatsApp</span></div>
+  </div>
+</div>
+
+<section id="propiedades">
+  <div class="in">
+    <div class="head">
+      <div>
+        <h2>Propiedades por zona</h2>
+        <p class="lead">Elige un tramo de la costa para ver lo que tengo disponible ahí. Cada ficha te lleva directo a mi WhatsApp con la propiedad ya mencionada.</p>
+      </div>
+    </div>
+
+    <div class="coast">
+      <svg class="line" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 39 C 120 30, 190 50, 300 40 S 470 28, 560 41 S 760 52, 860 38 S 960 34, 1000 40" fill="none" stroke="#2F5D62" stroke-opacity=".45" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="zones" role="group" aria-label="Filtrar por zona, de norte a sur">
+        <div class="zone ref"><i class="dot" aria-hidden="true"></i><b>Centro</b><span>Aquí agendamos citas</span></div>
+        <button class="zone" data-zone="costa" aria-pressed="false"><i class="dot" aria-hidden="true"></i><b>Costa de Oro</b><span class="n"></span></button>
+        <button class="zone" data-zone="boca" aria-pressed="false"><i class="dot" aria-hidden="true"></i><b>Boca del Río</b><span class="n"></span></button>
+        <button class="zone" data-zone="riviera" aria-pressed="false"><i class="dot" aria-hidden="true"></i><b>Riviera Veracruzana</b><span class="n"></span></button>
+      </div>
+    </div>
+
+    <div class="bar" role="group" aria-label="Filtrar por tipo">
+      <button class="chip" data-type="all" aria-pressed="true">Todo</button>
+      <button class="chip" data-type="casa" aria-pressed="false">Casas</button>
+      <button class="chip" data-type="depto" aria-pressed="false">Departamentos</button>
+      <button class="chip" data-type="renta" aria-pressed="false">En renta</button>
+      <span class="count" aria-live="polite"></span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="note">Inventario de muestra para la propuesta. En la página final aparecerán tus propiedades reales, y podrás agregar o quitar las que se vendan.</p>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="in svc">
+    <div>
+      <h2>En qué te puedo ayudar</h2>
+      <p class="lead" style="margin-top:18px">Trabajo sobre todo con familias y con quienes compran su primera casa. Si es tu caso, te explico cada paso sin tecnicismos.</p>
+    </div>
+    <ul>
+      <li><h3>Comprar</h3><p>Busco opciones que cumplan lo que necesitas, comparo precios de la zona y te represento en la negociación para que no pagues de más.</p></li>
+      <li><h3>Vender</h3><p>Te ayudo a ponerle un precio realista a tu propiedad, la promuevo y filtro a los interesados para que solo recibas visitas serias.</p></li>
+      <li><h3>Rentar</h3><p>Departamentos y casas en renta, con revisión de contrato y entrega en orden para ambas partes.</p></li>
+      <li><h3>Invertir y preventas</h3><p>Desarrollos en preventa en Boca del Río y la Riviera, con números claros de plusvalía y renta esperada.</p></li>
+      <li><h3>Crédito</h3><p>Te acompaño con Infonavit, Fovissste o crédito bancario, desde la precalificación hasta la firma.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="credit" style="padding-block:clamp(48px,6vw,72px)">
+  <div class="in">
+    <div>
+      <h2 style="font-size:clamp(28px,3.4vw,40px)">¿Vas a comprar con crédito?</h2>
+      <p class="lead" style="margin-top:14px">Revisamos juntos cuánto te prestan y cuánto necesitas para gastos de escrituración antes de ver propiedades. Así buscas solo lo que sí puedes pagar.</p>
+    </div>
+    <div class="tags" aria-label="Créditos con los que trabajo"><span>Infonavit</span><span>Fovissste</span><span>Crédito bancario</span></div>
+  </div>
+</section>
+
+<section id="proceso">
+  <div class="in">
+    <h2>Cómo trabajo contigo</h2>
+    <p class="lead" style="margin-top:16px">Cuatro pasos, y en cada uno sabes qué sigue y cuánto va a costar.</p>
+    <ol class="steps">
+      <li><h3>Asesoría sin costo</h3><p>Platicamos qué buscas, en qué zona y con qué presupuesto o crédito.</p></li>
+      <li><h3>Visitas</h3><p>Te muestro las propiedades que sí encajan. Las visitas tampoco tienen costo.</p></li>
+      <li><h3>Oferta y crédito</h3><p>Negociamos el precio y avanzamos con tu crédito o forma de pago.</p></li>
+      <li><h3>Notaría y entrega</h3><p>Reviso papeles, te acompaño a firmar y estoy contigo hasta que recibes las llaves.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sobre-mi">
+  <div class="in about">
+    <div class="portrait" role="img" aria-label="Espacio para tu foto profesional"><div><b>SG</b><br>Aquí va tu foto profesional</div></div>
+    <div>
+      <h2>Profesionalismo y seguridad en todo momento</h2>
+      <p class="lead">Desde la primera consulta vas a tener a alguien que conoce el mercado de Veracruz y Boca del Río y que te explica cada decisión con información, no con presión.</p>
+      <ul class="creds">
+        <li><svg aria-hidden="true"><use href="#ok"/></svg><span>Certificado en el estándar de competencia <b>EC0110.02</b>, asesoría en comercialización de bienes inmuebles.</span></li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg><span>Participante del <b>Foro Inmobiliario AMPI 2025</b>.</span></li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg><span><b>20 clientes atendidos</b> en compra, venta y renta.</span></li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg><span>Asesor independiente: te recomiendo lo que te conviene a ti, no a una agencia.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="dudas" style="padding-top:0">
+  <div class="in faq">
+    <div>
+      <h2>Dudas comunes</h2>
+      <p class="lead" style="margin-top:18px">Si no ves la tuya, mándame un WhatsApp y te contesto el mismo día.</p>
+    </div>
+    <div>
+      <details><summary>¿Cuánto cuesta tu asesoría?</summary><p>La primera asesoría y las visitas a propiedades no tienen costo. Si decides comprar o vender conmigo, te explico desde el inicio cómo se cobra la comisión.</p></details>
+      <details><summary>¿Cuánto dinero necesito además del precio de la casa?</summary><p>Además del enganche, considera los gastos de escrituración (notaría, impuestos y avalúo). En la asesoría te hago el cálculo con el precio real de la propiedad que te interesa.</p></details>
+      <details><summary>¿Puedo comprar con Infonavit o Fovissste?</summary><p>Sí. Revisamos tu precalificación, te digo qué propiedades califican y te acompaño en todo el trámite. También puedes combinarlo con crédito bancario.</p></details>
+      <details><summary>¿Cómo sé si el precio que me piden es justo?</summary><p>Comparo la propiedad con otras parecidas vendidas o en venta en la misma zona, y te muestro el análisis antes de que hagas una oferta.</p></details>
+      <details><summary>¿Cuánto tarda comprar una casa?</summary><p>Con recursos propios puede ser de 30 a 45 días. Con crédito suele tomar de 6 a 10 semanas, según la institución y los papeles de la propiedad.</p></details>
+      <details><summary>Quiero vender mi casa, ¿me ayudas?</summary><p>Sí. Hacemos una valuación para fijar un precio realista, preparo la publicación con buenas fotos y me encargo de atender a los interesados.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="in">
+    <div>
+      <h2>Platiquemos de lo que buscas</h2>
+      <p class="lead" style="margin-top:18px">Escríbeme por WhatsApp con la zona y el presupuesto que tienes en mente, y te mando opciones ese mismo día.</p>
+      <a class="btn btn-wa js-wa" href="#" data-msg="Hola Santiago, busco propiedad en (zona) con presupuesto de (monto)."><svg aria-hidden="true"><use href="#wa"/></svg>Escribir al 229 423 5336</a>
+    </div>
+    <dl class="cinfo">
+      <div><dt>Citas</dt><dd>Francisco Canal 1475, Colonia Centro, Veracruz, Ver. 91700<br>Con cita previa</dd></div>
+      <div><dt>Horario</dt><dd>De 9:00 a 20:00</dd></div>
+      <div><dt>Correo</dt><dd><a href="mailto:santiglomas@icloud.com">santiglomas@icloud.com</a></dd></div>
+      <div><dt>Redes</dt><dd><a href="https://www.instagram.com/sginmobiliario/" target="_blank" rel="noopener">Instagram @sginmobiliario</a><br>Facebook: Santi G. Lomas</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© 2026 Santiago Guerrero Lomas · Asesor inmobiliario en Veracruz y Boca del Río</span>
+    <span>Diseño: <a href="../">Juan Carlos García Zaragoza</a></span>
+  </div>
+</footer>
+
+<a class="fab js-wa" href="#" data-msg="Hola Santiago, vi tu página y tengo una pregunta." aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+
+<script>
+const WA="522294235336";
+const wa=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+document.querySelectorAll(".js-wa").forEach(a=>{a.href=wa(a.dataset.msg);a.target="_blank";a.rel="noopener"});
+
+const U=id=>`https://images.unsplash.com/photo-${id}?w=900&q=72&auto=format&fit=crop`;
+const P=[
+ {t:"Departamento con vista al mar",z:"costa",ty:"depto",op:"Venta",p:2890000,rec:2,ban:2,m2:96,img:"1600210492486-724fe5c67fb0"},
+ {t:"Departamento a dos cuadras de la playa",z:"costa",ty:"depto",op:"Venta",p:1850000,rec:2,ban:1,m2:74,img:"1545324418-cc1a3fa10c00"},
+ {t:"Departamento amueblado",z:"costa",ty:"depto",op:"Renta",p:14500,rec:2,ban:2,m2:82,img:"1502672260266-1c1ef2d93688"},
+ {t:"Casa en fraccionamiento cerrado",z:"boca",ty:"casa",op:"Venta",p:2450000,rec:3,ban:2.5,m2:160,img:"1605276374104-dee2a0ed3cd6"},
+ {t:"Casa de una planta cerca de plazas",z:"boca",ty:"casa",op:"Venta",p:1620000,rec:2,ban:1,m2:105,img:"1568605114967-8130f3a36994"},
+ {t:"Departamento nuevo con amenidades",z:"boca",ty:"depto",op:"Preventa",p:2190000,rec:2,ban:2,m2:88,img:"1600607687939-ce8a6c25118c"},
+ {t:"Casa con alberca en privada",z:"riviera",ty:"casa",op:"Venta",p:2750000,rec:3,ban:3,m2:210,img:"1600047509807-ba8f99d2cdde"},
+ {t:"Casa de dos plantas en preventa",z:"riviera",ty:"casa",op:"Preventa",p:2380000,rec:3,ban:2.5,m2:175,img:"1600585154340-be6161a56a0c"},
+ {t:"Departamento junto al campo de golf",z:"riviera",ty:"depto",op:"Venta",p:1980000,rec:2,ban:2,m2:90,img:"1600566753190-17f0baa2a6c3"}
+];
+const ZN={costa:"Costa de Oro",boca:"Boca del Río",riviera:"Riviera Veracruzana"};
+const money=n=>"$"+n.toLocaleString("es-MX");
+let zone=null,type="all";
+const grid=document.getElementById("grid"),count=document.querySelector(".count");
+document.querySelectorAll(".zone[data-zone]").forEach(b=>{
+  const n=P.filter(p=>p.z===b.dataset.zone).length;
+  b.querySelector(".n").textContent=n+(n===1?" propiedad":" propiedades");
+  b.addEventListener("click",()=>{zone=zone===b.dataset.zone?null:b.dataset.zone;render()});
+});
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{type=c.dataset.type;render()}));
+function render(){
+  document.querySelectorAll(".zone[data-zone]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.zone===zone));
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.type===type));
+  const list=P.filter(p=>(!zone||p.z===zone)&&(type==="all"||(type==="renta"?p.op==="Renta":p.ty===type)));
+  count.textContent=`${list.length} ${list.length===1?"propiedad":"propiedades"}${zone?" en "+ZN[zone]:""}`;
+  grid.innerHTML=list.length?list.map(p=>`
+   <article class="prop">
+     <div class="ph"><img loading="lazy" src="${U(p.img)}" alt="${p.t} (foto de muestra)"><span class="op ${p.op.toLowerCase()}">${p.op}</span></div>
+     <div class="bd">
+       <div class="pr">${money(p.p)}${p.op==="Renta"?" <small>al mes</small>":""}</div>
+       <h3>${p.t}</h3>
+       <div class="where">${ZN[p.z]}</div>
+       <div class="specs"><span><b>${p.rec}</b> rec.</span><span><b>${p.ban}</b> baños</span><span><b>${p.m2}</b> m²</span></div>
+       <a class="ask" target="_blank" rel="noopener" href="${wa(`Hola Santiago, me interesa: ${p.t} en ${ZN[p.z]} (${money(p.p)}). ¿Sigue disponible?`)}"><svg aria-hidden="true"><use href="#wa"/></svg>Preguntar por esta</a>
+     </div>
+   </article>`).join(""):`<p class="empty">No tengo propiedades de este tipo en esta zona por ahora. <a href="${wa("Hola Santiago, busco algo en "+(zone?ZN[zone]:"Veracruz")+". ¿Me avisas si entra algo?")}" target="_blank" rel="noopener">Pídeme que te avise cuando entre una</a>.</p>`;
+}
+render();
+const hd=document.querySelector("header"),fab=document.querySelector(".fab");
+addEventListener("scroll",()=>{hd.classList.toggle("scrolled",scrollY>10);fab.classList.toggle("on",scrollY>600)},{passive:true});
+</script>
+</body>
+</html>
