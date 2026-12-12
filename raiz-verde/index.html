@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/portada.webp">
-<link rel="stylesheet" href="styles.css?v=20261212b">
-<script defer src="main.js?v=20261212b"></script>
+<link rel="stylesheet" href="styles.css?v=20261212c">
+<script defer src="main.js?v=20261212c"></script>
 </head>
 <body class="prueba">
 <a class="skip" href="#menu">Ir al menú</a>
@@ -31,7 +31,7 @@
 
 <main>
 <section class="hero" id="inicio">
-  <img src="img/portada.webp" width="1400" height="788" fetchpriority="high" alt="Avenas trasnochadas, licuados y shots de fruta sobre una mesa entre hojas">
+  <img src="img/portada.webp" width="900" height="1200" fetchpriority="high" alt="Paquete de 7 shots de Raíz Verde, de betabel y de cúrcuma, sellado al vacío">
   <div class="copy in">
     <h1>Salud fácil y sin complicaciones</h1>
     <p>Congelamos la frescura, conservamos los nutrientes. Avenas trasnochadas, bolsitas listas para tu licuado y shots naturales, a domicilio en Cancún.</p>
@@ -53,21 +53,21 @@
       <h2 id="menu-t">El menú</h2>
       <p class="intro">Todo se prepara con ingredientes naturales. Agrega lo que quieras y tu bolsita se va llenando.</p>
       <nav class="chips" aria-label="Categorías">
-        <a href="#c-avenas">Avenas</a><a href="#c-bolsitas">Bolsitas</a><a href="#c-shots">Shots</a><a href="#c-asesorias">Asesorías</a>
+        <a href="#c-avenas">Avenas</a><a href="#c-bolsitas">Bolsitas</a><a href="#c-shots">Shots</a><a href="#c-refil">Refil</a><a href="#c-asesorias">Asesorías</a>
       </nav>
 
       <section class="cat" id="c-avenas" aria-labelledby="h-avenas">
-        <div class="cathead"><img src="img/avena.webp" alt="" width="700" height="700" loading="lazy"><div><h3 id="h-avenas">Avenas trasnochadas</h3><p>Avena, chía, leche de almendras y yogur griego, con el topping que elijas. Listas para tu desayuno.</p></div></div>
+        <div class="cathead"><img src="img/avena.webp" alt="" width="900" height="900" loading="lazy"><div><h3 id="h-avenas">Avenas trasnochadas</h3><p>Avena, chía, leche de almendras y yogur griego, con el topping que elijas. Listas para tu desayuno.</p></div></div>
         <ul class="list">
           <li data-id="a1" data-precio="65" class="muestra"><div><h4>Plátano y crema de cacahuate</h4><p>Con plátano, crema de cacahuate y nueces.</p></div><span class="price">$65</span></li>
-          <li data-id="a2" data-precio="65" class="muestra"><div><h4>Frutos rojos y avellana</h4><p>Con avellana, almendras y frutos rojos.</p></div><span class="price">$65</span></li>
+          <li data-id="a2" data-precio="65" class="muestra"><div><h4>Frutos rojos y almendras</h4><p>Con fresa, frambuesa, mora y almendras. Se conserva de 4 a 5 días en refrigeración.</p></div><span class="price">$65</span></li>
           <li data-id="a3" data-precio="55"><div><h4>Avena Kids</h4><p>Pensada para los pequeños de la casa, con yogur y fruta.</p></div><span class="price">$55</span></li>
           <li data-id="a4" data-precio="135"><div><h4>Paquete Kids de 3 <span class="flag">ahorras $30</span></h4><p>Tres avenas Kids para la semana.</p></div><span class="price">$135</span></li>
         </ul>
       </section>
 
       <section class="cat" id="c-bolsitas" aria-labelledby="h-bolsitas">
-        <div class="cathead"><img src="img/bolsitas.webp" alt="" width="700" height="700" loading="lazy"><div><h3 id="h-bolsitas">Bolsitas para licuado</h3><p>Fruta y verdura picada, lista para congelar. Vacías la bolsita en la licuadora con agua o tu leche favorita. Paquetes de 7, uno para cada día.</p></div></div>
+        <div class="cathead"><img src="img/bolsitas.webp" alt="" width="900" height="900" loading="lazy"><div><h3 id="h-bolsitas">Bolsitas para licuado</h3><p>Fruta y verdura picada, lista para congelar. Vacías la bolsita en la licuadora con agua o tu leche favorita. Paquetes de 7, uno para cada día.</p></div></div>
         <ul class="list">
           <li data-id="b1" data-precio="320" class="muestra"><div><h4>Jugo Verde Clásico, 7 bolsitas</h4><p>Pepino, nopal, apio, espinaca y piña.</p></div><span class="price">$320</span></li>
           <li data-id="b2" data-precio="320" class="muestra"><div><h4>Jugo Rojo Antioxidante, 7 bolsitas</h4><p>Fresa, manzana, betabel y zanahoria.</p></div><span class="price">$320</span></li>
@@ -76,12 +76,20 @@
       </section>
 
       <section class="cat" id="c-shots" aria-labelledby="h-shots">
-        <div class="cathead"><img src="img/shots.webp" alt="" width="700" height="700" loading="lazy"><div><h3 id="h-shots">Shots de 2 oz</h3><p>Pequeños en tamaño, grandes en nutrientes. Agítalos fuerte antes de tomar.</p></div></div>
+        <div class="cathead"><img src="img/shots.webp" alt="" width="900" height="900" loading="lazy"><div><h3 id="h-shots">Shots de 2 oz</h3><p>Pequeños en tamaño, grandes en nutrientes. Agítalos fuerte antes de tomar.</p></div></div>
         <ul class="list">
-          <li data-id="s1" data-precio="35" class="muestra"><div><h4>Cúrcuma y jengibre</h4><p>Ideal en ayunas, a primera hora.</p></div><span class="price">$35</span></li>
+          <li data-id="s1" data-precio="35" class="muestra"><div><h4>Cúrcuma y jengibre</h4><p>Con zanahoria, naranja y pimienta. Ideal en ayunas, a primera hora.</p></div><span class="price">$35</span></li>
           <li data-id="s2" data-precio="35" class="muestra"><div><h4>Betabel pre-workout</h4><p>Antes de entrenar o a media tarde.</p></div><span class="price">$35</span></li>
           <li data-id="s3" data-precio="38" class="muestra"><div><h4>Betabel con cúrcuma</h4><p>Lo mejor de los dos en un solo shot.</p></div><span class="price">$38</span></li>
           <li data-id="s4" data-precio="220" class="muestra"><div><h4>Paquete de 7 shots <span class="flag">toda la semana</span></h4><p>Combina los sabores que quieras; dinos cuáles en las notas.</p></div><span class="price">$220</span></li>
+        </ul>
+      </section>
+
+      <section class="cat" id="c-refil" aria-labelledby="h-refil">
+        <div class="cathead"><img src="img/refil.webp" alt="" width="900" height="1165" loading="lazy" class="tall"><div><h3 id="h-refil">Refil semanal</h3><p>Una botella con la cantidad de shot para tus 7 días. Una opción más ecológica.</p></div></div>
+        <ul class="list">
+          <li data-id="r1" data-precio="210"><div><h4>Refil cúrcuma y jengibre</h4><p>Inmune, digestivo y energía.</p></div><span class="price">$210</span></li>
+          <li data-id="r2" data-precio="210"><div><h4>Refil betabel</h4><p>Circulación, hígado y antioxidante.</p></div><span class="price">$210</span></li>
         </ul>
       </section>
 
@@ -198,7 +206,7 @@
 
 <section class="shots" id="shots" aria-labelledby="shots-t">
   <div class="in">
-    <img src="img/shots.webp" width="700" height="700" loading="lazy" alt="Shots de cúrcuma, betabel y frutos rojos con sus ingredientes">
+    <img src="img/shots-pack.webp" width="900" height="900" loading="lazy" alt="Siete shots de cúrcuma de Raíz Verde con su etiqueta, sellados al vacío">
     <div>
       <h2 id="shots-t">¿Cuándo tomar tus shots?</h2>
       <p class="lead">Shots de 2 onzas con ingredientes naturales. Agítalo fuerte siempre: lo que se asienta en el fondo es la fruta pura, no un residuo.</p>
@@ -218,7 +226,7 @@
       <details><summary>¿Qué días y a qué hora entregan?</summary><p>De domingo a viernes, a domicilio desde las 5:30 pm. Puedes pedir para el mismo día o para el día siguiente hasta las 10 pm.</p></details>
       <details><summary>¿Puedo pasar a recoger?</summary><p>Sí, sin costo: en Región 103, Mza 27, Lote 13, a partir de la 1 pm. Elige «Paso a recoger» al armar tu pedido.</p></details>
       <details><summary>¿Cómo puedo pagar?</summary><p>Por transferencia al recibir (nos mandas la foto del comprobante por WhatsApp), en efectivo al recibir (te llevamos cambio) o con tarjeta al recibir, sin comisión.</p></details>
-      <details><summary>¿Cuánto duran?</summary><p>De 7 a 10 días en refrigeración y hasta 1 mes congelados.</p></details>
+      <details><summary>¿Cuánto duran?</summary><p>Los jugos y shots, de 7 a 10 días en refrigeración y hasta 1 mes congelados. Las avenas, de 4 a 5 días en refrigeración.</p></details>
       <details><summary>¿Cuándo los tomo?</summary><p>Los shots y los jugos, en ayunas. Las avenas, de desayuno o de merienda, como prefieras.</p></details>
       <details><summary>¿Por qué me piden mi ubicación?</summary><p>Para que el repartidor llegue directo a tu puerta. Después de mandar tu pedido, compártela en el mismo chat de WhatsApp con «Enviar mi ubicación actual».</p></details>
       <details><summary>¿Hacen jugos personalizados?</summary><p>Sí, a partir del paquete semanal. Pide «A tu gusto, 7 bolsitas» y escribe en las notas qué frutas y verduras quieres.</p></details>
