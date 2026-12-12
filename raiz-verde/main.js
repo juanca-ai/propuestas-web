@@ -30,7 +30,7 @@
 
     // Días de entrega: 0 = domingo … 6 = sábado. Encuesta: domingo a viernes.
     diasEntrega: [0, 1, 2, 3, 4, 5],
-    corteMismoDia: 15,        // hora (Cancún) hasta la que se acepta "Hoy". SUPUESTO: confirmar con Jenni
+    corteMismoDia: 17,        // hora (Cancún) hasta la que se acepta "Hoy" (confirmado por Jenni: 5 pm)
     corteDiaSiguiente: 22,    // después de las 10 pm ya no se acepta "Mañana"
     diasAdelante: 7
   };
@@ -42,6 +42,7 @@
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
   function pendiente(v) { return !v || v === 'PENDIENTE'; }
 
+  var T0 = Date.now(); // para el antispam: un humano tarda más de unos segundos en llenar el pedido
   var items = [];   // {id, n, p (null = se cotiza), max, li}
   var cart = {};
   var current = null; // pedido confirmado: {folio, key, msg, ...}
@@ -391,7 +392,7 @@
       zona: { centrica: 'Céntrica', extendida: 'Extendida', nose: 'No sabe', recoger: 'Recoge' }[t.zona],
       direccion: d.direccion, colonia: d.colonia, entrega: d.entrega,
       pago: { transferencia: 'Transferencia', efectivo: 'Efectivo', tarjeta: 'Tarjeta' }[d.pago],
-      pagaCon: d.pagaCon, notas: d.notas, reemplaza: reemplaza, web: $('#web').value
+      pagaCon: d.pagaCon, notas: d.notas, reemplaza: reemplaza, web: $('#web').value, t: Date.now() - T0
     }).then(function (folio) { finish(folio || (last && !last.enviado && last.folio) || localFolio()); });
   }
 
@@ -498,7 +499,7 @@
       var name = li.dataset.base || li.querySelector('h4').childNodes[0].textContent.trim();
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'thumb'; b.setAttribute('aria-label', 'Ver ingredientes y beneficios de ' + name);
-      b.innerHTML = '<img src="' + li.dataset.ficha + '" alt="" loading="lazy" width="64" height="64"><span aria-hidden="true">Ver</span>';
+      b.innerHTML = '<img src="' + li.dataset.ficha.replace('fichas/', 'fichas/mini/') + '" alt="" loading="lazy" decoding="async" width="64" height="64"><span aria-hidden="true">Ver</span>';
       b.addEventListener('click', function () { open(li, name); });
       li.querySelector('div').insertBefore(b, li.querySelector('div').firstChild);
     });

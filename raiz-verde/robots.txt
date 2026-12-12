@@ -1,0 +1,8 @@
+# Solo funciona en la raíz de un dominio. En juanca-ai.github.io/propuestas-web/raiz-verde/
+# Google no lo lee: ahí el sitemap se envía desde Google Search Console.
+# Con dominio propio, cambiar la dirección del sitemap.
+User-agent: *
+Allow: /
+Disallow: /registro/
+
+Sitemap: https://juanca-ai.github.io/propuestas-web/raiz-verde/sitemap.xml

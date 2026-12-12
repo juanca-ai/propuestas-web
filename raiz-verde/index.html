@@ -3,21 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Raíz Verde Cancún · Arma tu pedido</title>
-<meta name="description" content="Avenas trasnochadas, bolsitas para licuado y shots naturales a domicilio en Cancún. Arma tu pedido y mándalo por WhatsApp.">
+<title>Raíz Verde Cancún · Avenas, jugos y shots a domicilio</title>
+<meta name="description" content="Avenas trasnochadas, jugos en bolsita y shots naturales a domicilio en Cancún. Arma tu pedido en línea y mándalo por WhatsApp.">
 <meta name="theme-color" content="#0d5a32">
+<link rel="canonical" href="https://juanca-ai.github.io/propuestas-web/raiz-verde/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Raíz Verde Cancún">
+<meta property="og:url" content="https://juanca-ai.github.io/propuestas-web/raiz-verde/">
 <meta property="og:title" content="Raíz Verde Cancún · Arma tu pedido">
-<meta property="og:description" content="Salud fácil y sin complicaciones. Arma tu pedido y te llega por WhatsApp.">
-<meta property="og:image" content="img/portada.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<meta property="og:description" content="Salud fácil y sin complicaciones: avenas, jugos y shots a domicilio en Cancún. Arma tu pedido y mándalo por WhatsApp.">
+<meta property="og:image" content="https://juanca-ai.github.io/propuestas-web/raiz-verde/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shots de betabel y cúrcuma de Raíz Verde, sellados al vacío">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/portada.webp">
-<link rel="stylesheet" href="styles.css?v=20261213e">
-<script defer src="lib/lenis.min.js?v=20261213e"></script>
-<script defer src="main.js?v=20261213e"></script>
-<script defer src="fx.js?v=20261213e"></script>
+<link rel="stylesheet" href="styles.css?v=20261213g">
+<script defer src="lib/lenis.min.js?v=20261213g"></script>
+<script defer src="main.js?v=20261213g"></script>
+<script defer src="consent.js?v=20261213g"></script>
+<script defer src="fx.js?v=20261213g"></script>
 <script>document.documentElement.classList.add('fx');try{if(sessionStorage.getItem('rv-intro'))document.documentElement.classList.add('no-intro')}catch(e){}</script>
 </head>
 <body class="prueba">
@@ -44,7 +55,7 @@
 <main>
 <section class="hero" id="inicio">
   <div class="hero-media" data-tilt-hero>
-    <div class="hero-card"><img src="img/portada.webp" width="900" height="1200" fetchpriority="high" alt="Paquete de 7 shots de Raíz Verde, de betabel y de cúrcuma, sellado al vacío"></div>
+    <div class="hero-card"><img src="img/portada.webp" width="900" height="1200" fetchpriority="high" alt="Paquete de 7 shots de cúrcuma de Raíz Verde, con zanahoria, jengibre, pimienta y naranja, sellado al vacío"></div>
     <a class="sticker s1" href="#c-refil"><small>Refil semanal</small><b>$210</b></a>
     <a class="sticker s2" href="#preguntas"><b>Envío gratis</b><small>desde $750</small></a>
   </div>
@@ -78,9 +89,9 @@
       </nav>
 
       <section class="cat" data-reveal id="c-avenas" aria-labelledby="h-avenas">
-        <div class="cathead"><div class="tilt"><img src="img/avena.webp" alt="" width="900" height="900" loading="lazy"></div><div><h3 id="h-avenas">Avenas trasnochadas</h3><p>Avena, chía, leche de almendras y yogur griego, con el topping que elijas. Listas para tu desayuno.</p></div></div>
+        <div class="cathead"><div class="tilt"><img src="img/avena.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></div><div><h3 id="h-avenas">Avenas trasnochadas</h3><p>Avena, chía, leche de almendras y yogur griego, con el topping que elijas. Listas para tu desayuno.</p></div></div>
         <ul class="list">
-          <li data-id="a1" data-precio="70"><div><h4>Plátano y crema de cacahuate</h4><p>Con plátano, crema de cacahuate y nueces.</p></div><span class="price">$70</span></li>
+          <li data-id="a1" data-precio="70" data-ficha="img/fichas/avena-platano.webp"><div><h4>Plátano, crema de cacahuate y nueces</h4><p>Avena suave con plátano, crema de cacahuate y nueces.</p></div><span class="price">$70</span></li>
           <li data-id="a2" data-precio="70" data-ficha="img/fichas/avena-frutos-rojos.webp"><div><h4>Frutos rojos, avellana y almendras</h4><p>Avena suave con frutos rojos, avellana y almendras. Se conserva de 4 a 5 días en refrigeración.</p></div><span class="price">$70</span></li>
           <li data-id="a5" data-precio="205"><div><h4>Paquete de 3 avenas</h4><p>Combina los sabores que quieras; dinos cuáles en las notas.</p></div><span class="price">$205</span></li>
           <li data-id="a6" data-precio="260"><div><h4>Paquete de 4 avenas <span class="flag">ahorras $20</span></h4><p>Combina los sabores que quieras; dinos cuáles en las notas.</p></div><span class="price">$260</span></li>
@@ -90,23 +101,23 @@
       </section>
 
       <section class="cat" data-reveal id="c-jugos" aria-labelledby="h-jugos">
-        <div class="cathead"><div class="tilt"><img src="img/bolsitas.webp" alt="" width="900" height="900" loading="lazy"></div><div><h3 id="h-jugos">Jugos en bolsita</h3><p>Fruta y verdura picada y congelada. Vacías la bolsita en la licuadora con agua y listo. Elige por pieza, por semana (7 bolsitas) o para 21 días.</p></div></div>
+        <div class="cathead"><div class="tilt"><img src="img/bolsitas.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></div><div><h3 id="h-jugos">Jugos en bolsita</h3><p>Fruta y verdura picada y congelada. Vacías la bolsita en la licuadora con agua y listo. Elige por pieza, por semana (7 bolsitas) o para 21 días.</p></div></div>
         <ul class="list">
           <li class="sub"><h4>Clásicos</h4><p>En 21 días puedes combinar sabores clásicos: dinos cuáles en las notas.</p></li>
           <li data-id="j1" data-ficha="img/fichas/verde.webp" data-variantes="Pieza:40:20|Semana, 7 bolsitas:260:10|21 días:750:3"><div><h4>Verde Clásico</h4><p>Espinaca, pepino, nopal, apio y piña.</p></div><span class="price"></span></li>
           <li data-id="j2" data-ficha="img/fichas/antioxidante.webp" data-variantes="Pieza:40:20|Semana, 7 bolsitas:260:10|21 días:750:3"><div><h4>Rojo Antioxidante</h4><p>Fresa, manzana roja, zanahoria y betabel.</p></div><span class="price"></span></li>
           <li data-id="j3" data-ficha="img/fichas/tropical.webp" data-variantes="Pieza:40:20|Semana, 7 bolsitas:260:10|21 días:750:3"><div><h4>Tropical</h4><p>Jengibre, naranja, piña y pepino.</p></div><span class="price"></span></li>
           <li class="sub"><h4>VIP y especiales</h4></li>
-          <li data-id="j4" data-variantes="Pieza:45:20|Semana, 7 bolsitas:295:10|21 días:799:3"><div><h4>VIP Rojo</h4></div><span class="price"></span></li>
-          <li data-id="j5" data-variantes="Pieza:45:20|Semana, 7 bolsitas:295:10|21 días:799:3"><div><h4>VIP Verde</h4></div><span class="price"></span></li>
-          <li data-id="j6" data-variantes="Pieza:45:20|Semana, 7 bolsitas:295:10|21 días:799:3"><div><h4>Vital Rojo</h4></div><span class="price"></span></li>
-          <li data-id="j7" data-variantes="Pieza:45:20|Semana, 7 bolsitas:295:10|21 días:799:3"><div><h4>Berry Glow</h4></div><span class="price"></span></li>
+          <li data-id="j4" data-ficha="img/fichas/vip-rojo.webp" data-variantes="Pieza:45:20|Semana, 7 bolsitas:295:10|21 días:799:3"><div><h4>VIP Rojo</h4><p>Espinaca, manzana verde, fresa, zanahoria y betabel.</p></div><span class="price"></span></li>
+          <li data-id="j5" data-ficha="img/fichas/vip-verde.webp" data-variantes="Pieza:45:20|Semana, 7 bolsitas:295:10|21 días:799:3"><div><h4>VIP Verde</h4><p>Espinaca, nopal, manzana verde, limón y pepino.</p></div><span class="price"></span></li>
+          <li data-id="j6" data-ficha="img/fichas/vital-rojo.webp" data-variantes="Pieza:45:20|Semana, 7 bolsitas:295:10|21 días:799:3"><div><h4>Vital Rojo</h4><p>Betabel, jengibre, naranja, zanahoria y limón.</p></div><span class="price"></span></li>
+          <li data-id="j7" data-ficha="img/fichas/berry-glow.webp" data-variantes="Pieza:45:20|Semana, 7 bolsitas:295:10|21 días:799:3"><div><h4>Berry Glow</h4><p>Arándano, betabel, limón y manzana verde.</p></div><span class="price"></span></li>
           <li data-id="b3" data-precio="" data-max="1"><div><h4>Jugo a tu gusto</h4><p>Tú eliges las frutas y verduras. Agrégalo y escríbelas en las notas; te pasamos el precio.</p></div><span class="price quote">Se cotiza</span></li>
         </ul>
       </section>
 
       <section class="cat" data-reveal id="c-shots" aria-labelledby="h-shots">
-        <div class="cathead"><div class="tilt"><img src="img/shots.webp" alt="" width="900" height="900" loading="lazy"></div><div><h3 id="h-shots">Shots de 2 oz</h3><p>Pequeños en tamaño, grandes en nutrientes. Agítalos fuerte antes de tomar.</p></div></div>
+        <div class="cathead"><div class="tilt"><img src="img/shots.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></div><div><h3 id="h-shots">Shots de 2 oz</h3><p>Pequeños en tamaño, grandes en nutrientes. Agítalos fuerte antes de tomar.</p></div></div>
         <ul class="list">
           <li data-id="s1" data-precio="40"><div><h4>Cúrcuma y jengibre</h4><p>Con zanahoria, naranja y pimienta. Ideal en ayunas, a primera hora.</p></div><span class="price">$40</span></li>
           <li data-id="s2" data-precio="40"><div><h4>Betabel pre-workout</h4><p>Betabel, zanahoria, naranja, jengibre y pimienta negra. Antes de entrenar o a media tarde.</p></div><span class="price">$40</span></li>
@@ -116,7 +127,7 @@
       </section>
 
       <section class="cat" data-reveal id="c-refil" aria-labelledby="h-refil">
-        <div class="cathead"><div class="tilt"><img src="img/refil.webp" alt="" width="900" height="1165" loading="lazy" class="tall"></div><div><h3 id="h-refil">Refil semanal</h3><p>Una botella con la cantidad de shot para tus 7 días. Una opción más ecológica.</p></div></div>
+        <div class="cathead"><div class="tilt"><img src="img/refil.webp" alt="" width="400" height="518" loading="lazy" decoding="async" class="tall"></div><div><h3 id="h-refil">Refil semanal</h3><p>Una botella con la cantidad de shot para tus 7 días. Una opción más ecológica.</p></div></div>
         <ul class="list">
           <li data-id="r1" data-precio="210"><div><h4>Refil cúrcuma y jengibre</h4><p>Inmune, digestivo y energía.</p></div><span class="price">$210</span></li>
           <li data-id="r2" data-precio="210"><div><h4>Refil betabel</h4><p>Circulación, hígado y antioxidante.</p></div><span class="price">$210</span></li>
@@ -203,7 +214,7 @@
 
           <p class="err" id="err" role="alert"></p>
           <button class="btn go" type="submit" id="send">Confirmar pedido</button>
-          <p class="fine">En el siguiente paso lo mandas por WhatsApp a Raíz Verde (998 896 3685).</p>
+          <p class="fine">En el siguiente paso lo mandas por WhatsApp a Raíz Verde (998 896 3685). Al confirmar aceptas el <a href="aviso-de-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a> y los <a href="terminos.html" target="_blank" rel="noopener">términos</a>.</p>
         </form>
       </div>
 
@@ -266,10 +277,12 @@
     <div><h2 id="faq-t" data-reveal>Preguntas frecuentes</h2><p class="intro">¿Te quedó otra duda? Escríbenos al <a href="https://wa.me/529988963685">998 896 3685</a>.</p></div>
     <div>
       <details open><summary>¿Cuánto cuesta el envío?</summary><p>$45 en zona céntrica y $65 en zona extendida (Huayacán, Zona Hotelera, Ejido Isla Mujeres, Avante, Milagros y Puerto Juárez). En pedidos desde $750 el envío es gratis. Por ahora solo entregamos en Cancún.</p></details>
-      <details><summary>¿Qué días y a qué hora entregan?</summary><p>De domingo a viernes, a domicilio desde las 5:30 pm. Puedes pedir para el mismo día o para el día siguiente hasta las 10 pm.</p></details>
+      <details><summary>¿Qué días y a qué hora entregan?</summary><p>De domingo a viernes, a domicilio desde las 5:30 pm, en la tarde-noche. Para el mismo día, pide antes de las 5 pm; para el día siguiente, hasta las 10 pm.</p></details>
+      <details><summary>¿Puedo cancelar o cambiar mi pedido?</summary><p>Si tu pedido es para otro día, puedes cancelarlo hasta 3 horas antes de la entrega. Los pedidos para el mismo día ya no se cancelan. Si el repartidor llega y nadie recibe, se cobra el envío y se reprograma la entrega con un nuevo costo de envío.</p></details>
       <details><summary>¿Puedo pasar a recoger?</summary><p>Sí, sin costo: en Región 103, Mza 27, Lote 13, a partir de la 1 pm. Elige «Paso a recoger» al armar tu pedido.</p></details>
       <details><summary>¿Cómo puedo pagar?</summary><p>Por transferencia al recibir (nos mandas la foto del comprobante por WhatsApp), en efectivo al recibir (te llevamos cambio) o con tarjeta al recibir, sin comisión.</p></details>
       <details><summary>¿Cuánto duran?</summary><p>Los jugos y shots, de 7 a 10 días en refrigeración y hasta 1 mes congelados. Las avenas, de 4 a 5 días en refrigeración.</p></details>
+      <details><summary>¿Tienen alérgenos?</summary><p>Sí: las avenas llevan leche de almendras, almendra y nuez, y algunas también crema de cacahuate, avellana o yogur. Los jugos y shots se preparan en la misma cocina, pero en otro espacio y otro horario. Si tienes alguna alergia, anótala al hacer tu pedido.</p></details>
       <details><summary>¿Cuándo los tomo?</summary><p>Los shots y los jugos, en ayunas. Las avenas, de desayuno o de merienda, como prefieras.</p></details>
       <details><summary>¿Por qué me piden mi ubicación?</summary><p>Para que el repartidor llegue directo a tu puerta. Después de mandar tu pedido, compártela en el mismo chat de WhatsApp con «Enviar mi ubicación actual».</p></details>
       <details><summary>¿Hacen jugos personalizados?</summary><p>Sí, a partir del paquete semanal. Pide «Jugo a tu gusto» y escribe en las notas qué frutas y verduras quieres.</p></details>
@@ -284,6 +297,7 @@
     <div>Pedidos por WhatsApp: <a href="https://wa.me/529988963685"><b>998 896 3685</b></a><br>TikTok: <a href="https://www.tiktok.com/@jennifer.can5">@jennifer.can5</a><br>Redes: @raizverdecancun</div>
     <div>Entregas de domingo a viernes desde las 5:30 pm<br>Recoge en Región 103, Mza 27, Lote 13, desde la 1 pm</div>
   </div>
+  <nav class="in legal" aria-label="Información legal"><a href="aviso-de-privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos y condiciones</a><button type="button" class="cookie-pref" data-cookies hidden>Preferencias de cookies</button></nav>
 </footer>
 
 <div class="scrim" id="scrim"></div>

@@ -14,6 +14,9 @@ function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents || '{}');
     if (d.web) return json_({ ok: false }); // campo trampa: lo llenan los robots
+    if (Number(d.t) > 0 && Number(d.t) < 3000) return json_({ ok: false }); // nadie arma un pedido en menos de 3 segundos
+    var error = valida_(d);
+    if (error) return json_({ ok: false, error: error });
     var sh = hoja_();
     // El cliente corrigió su pedido antes de mandarlo: se reescribe su fila con el mismo folio.
     var fila = 0, folio = '';
@@ -42,6 +45,21 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// Revisión del lado del servidor: lo mismo que pide la página, por si alguien manda datos sin pasar por ella.
+function valida_(d) {
+  var vacio = function (v) { return !String(v == null ? '' : v).trim(); };
+  if (vacio(d.nombre)) return 'Falta el nombre.';
+  if (vacio(d.productos)) return 'El pedido no tiene productos.';
+  if (['Céntrica', 'Extendida', 'No sabe', 'Recoge'].indexOf(d.zona) < 0) return 'Zona no válida.';
+  if (d.zona !== 'Recoge' && (vacio(d.direccion) || vacio(d.colonia))) return 'Falta la dirección.';
+  if (['Transferencia', 'Efectivo', 'Tarjeta'].indexOf(d.pago) < 0) return 'Forma de pago no válida.';
+  if (vacio(d.entrega)) return 'Falta el día de entrega.';
+  var total = Number(d.total), sub = Number(d.subtotal);
+  if (!isFinite(total) || total < 0 || total > 100000 || !isFinite(sub) || sub < 0) return 'Total no válido.';
+  if (String(d.nombre).length > 60 || String(d.productos).length > 600 || String(d.notas || '').length > 400) return 'Texto demasiado largo.';
+  return '';
 }
 
 // Para probar que la app web responde: abre la URL en el navegador.
