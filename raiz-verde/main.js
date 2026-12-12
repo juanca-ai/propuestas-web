@@ -490,10 +490,44 @@
     new IntersectionObserver(function (es) { bar.classList.toggle('off', es[0].isIntersecting); }, { threshold: 0.01 }).observe($('#pedido'));
   }
 
+  /* ---------- fichas de producto (póster con ingredientes y beneficios) ---------- */
+  function initFichas() {
+    var dlg = $('#ficha'), cur = null;
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    $$('.list li[data-ficha]').forEach(function (li) {
+      var name = li.dataset.base || li.querySelector('h4').childNodes[0].textContent.trim();
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'thumb'; b.setAttribute('aria-label', 'Ver ingredientes y beneficios de ' + name);
+      b.innerHTML = '<img src="' + li.dataset.ficha + '" alt="" loading="lazy" width="64" height="64"><span aria-hidden="true">Ver</span>';
+      b.addEventListener('click', function () { open(li, name); });
+      li.querySelector('div').insertBefore(b, li.querySelector('div').firstChild);
+    });
+    function open(li, name) {
+      cur = li;
+      $('#fichaimg').src = li.dataset.ficha;
+      $('#fichaimg').alt = 'Ficha de ' + name + ': ingredientes y beneficios';
+      $('#ficha-t').textContent = name;
+      $('#fichaprecio').textContent = li.querySelector('.price').textContent + (li.dataset.variantes ? ' · ' + ($('.sizes [aria-checked=true] span', li) || { textContent: '' }).textContent.toLowerCase() : '');
+      if (window.rvLenis) window.rvLenis.stop();
+      dlg.showModal();
+      document.documentElement.classList.add('ficha-open');
+    }
+    function close() { dlg.classList.add('closing'); setTimeout(function () { dlg.classList.remove('closing'); dlg.close(); }, 220); }
+    dlg.addEventListener('close', function () { document.documentElement.classList.remove('ficha-open'); if (window.rvLenis && !document.documentElement.classList.contains('sheet-open')) window.rvLenis.start(); });
+    dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    $('#fichax').addEventListener('click', close);
+    $('#fichaadd').addEventListener('click', function () {
+      var li = cur; close();
+      setTimeout(function () { var b = li && (li.querySelector('.qty [data-p]') || li.querySelector('[data-t]')); if (b) b.click(); }, 240);
+    });
+  }
+
   function boot() {
     safe(initCatalog, 'catalog');
     safe(initForm, 'form');
     safe(initNav, 'nav');
+    safe(initFichas, 'fichas');
     safe(render, 'render');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

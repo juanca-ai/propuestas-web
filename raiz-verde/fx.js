@@ -233,6 +233,31 @@
     })(i);
   }
 
+  /* ---------- videos: solo se reproducen cuando se ven ---------- */
+  function videos() {
+    var vs = $$('.clip video');
+    if (!vs.length) return;
+    function play(v) { if (v.preload !== 'auto') { v.preload = 'auto'; } var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    if (reduce || !('IntersectionObserver' in window)) {
+      vs.forEach(function (v) {
+        v.controls = true; // sin reproducción automática: el cliente decide
+      });
+      return;
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) play(en.target); else en.target.pause(); });
+    }, { threshold: 0.25 });
+    vs.forEach(function (v) { io.observe(v); });
+    if (fine) $$('.clip').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--tx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+        c.style.setProperty('--ty', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+      });
+      c.addEventListener('pointerleave', function () { c.style.setProperty('--tx', 0); c.style.setProperty('--ty', 0); });
+    });
+  }
+
   safe(intro, 'intro');
   safe(smooth, 'lenis');
   safe(progress, 'progress');
@@ -242,4 +267,5 @@
   safe(catTilt, 'cat');
   safe(onAdd, 'add');
   safe(onOrder, 'order');
+  safe(videos, 'videos');
 })();
