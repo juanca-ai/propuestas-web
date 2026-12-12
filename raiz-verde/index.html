@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/portada.webp">
-<link rel="stylesheet" href="styles.css?v=20261212">
-<script defer src="main.js?v=20261212"></script>
+<link rel="stylesheet" href="styles.css?v=20261212b">
+<script defer src="main.js?v=20261212b"></script>
 </head>
 <body class="prueba">
 <a class="skip" href="#menu">Ir al menú</a>
@@ -53,7 +53,7 @@
       <h2 id="menu-t">El menú</h2>
       <p class="intro">Todo se prepara con ingredientes naturales. Agrega lo que quieras y tu bolsita se va llenando.</p>
       <nav class="chips" aria-label="Categorías">
-        <a href="#c-avenas">Avenas</a><a href="#c-bolsitas">Bolsitas</a><a href="#c-shots">Shots</a><a href="#c-jugos">Jugos</a><a href="#c-asesorias">Asesorías</a>
+        <a href="#c-avenas">Avenas</a><a href="#c-bolsitas">Bolsitas</a><a href="#c-shots">Shots</a><a href="#c-asesorias">Asesorías</a>
       </nav>
 
       <section class="cat" id="c-avenas" aria-labelledby="h-avenas">
@@ -70,8 +70,8 @@
         <div class="cathead"><img src="img/bolsitas.webp" alt="" width="700" height="700" loading="lazy"><div><h3 id="h-bolsitas">Bolsitas para licuado</h3><p>Fruta y verdura picada, lista para congelar. Vacías la bolsita en la licuadora con agua o tu leche favorita. Paquetes de 7, uno para cada día.</p></div></div>
         <ul class="list">
           <li data-id="b1" data-precio="320" class="muestra"><div><h4>Jugo Verde Clásico, 7 bolsitas</h4><p>Pepino, nopal, apio, espinaca y piña.</p></div><span class="price">$320</span></li>
-          <li data-id="b2" data-precio="320" class="muestra"><div><h4>Jugo Rojo Antioxidante, 7 bolsitas</h4><p>Zanahoria, betabel y fresa.</p></div><span class="price">$320</span></li>
-          <li data-id="b3" data-precio="360" class="muestra"><div><h4>A tu gusto, 7 bolsitas</h4><p>Tú eliges las frutas y verduras: escríbelas en las notas del pedido.</p></div><span class="price">$360</span></li>
+          <li data-id="b2" data-precio="320" class="muestra"><div><h4>Jugo Rojo Antioxidante, 7 bolsitas</h4><p>Fresa, manzana, betabel y zanahoria.</p></div><span class="price">$320</span></li>
+          <li data-id="b3" data-precio="360" class="muestra"><div><h4>A tu gusto, 7 bolsitas</h4><p>Jugo personalizado: tú eliges las frutas y verduras. Escríbelas en las notas del pedido.</p></div><span class="price">$360</span></li>
         </ul>
       </section>
 
@@ -82,13 +82,6 @@
           <li data-id="s2" data-precio="35" class="muestra"><div><h4>Betabel pre-workout</h4><p>Antes de entrenar o a media tarde.</p></div><span class="price">$35</span></li>
           <li data-id="s3" data-precio="38" class="muestra"><div><h4>Betabel con cúrcuma</h4><p>Lo mejor de los dos en un solo shot.</p></div><span class="price">$38</span></li>
           <li data-id="s4" data-precio="220" class="muestra"><div><h4>Paquete de 7 shots <span class="flag">toda la semana</span></h4><p>Combina los sabores que quieras; dinos cuáles en las notas.</p></div><span class="price">$220</span></li>
-        </ul>
-      </section>
-
-      <section class="cat" id="c-jugos" aria-labelledby="h-jugos">
-        <div class="cathead"><img src="img/jugo.webp" alt="" width="700" height="700" loading="lazy"><div><h3 id="h-jugos">Jugos</h3><p>Jugos naturales, listos para tomar.</p></div></div>
-        <ul class="list">
-          <li data-id="j1" data-precio="60" class="muestra"><div><h4>Berry Glow</h4><p>Jugo de frutos rojos.</p></div><span class="price">$60</span></li>
         </ul>
       </section>
 
@@ -114,39 +107,46 @@
           <div id="comrow" hidden><dt>Comisión tarjeta</dt><dd id="com">$0</dd></div>
           <div class="tot"><dt>Total</dt><dd id="tot">$0</dd></div>
         </dl>
+        <p class="help gratis" id="gratis" aria-live="polite"></p>
 
         <form id="f" novalidate>
           <label for="nom">Tu nombre</label>
           <input id="nom" name="nombre" autocomplete="name" maxlength="60" required>
 
-          <label for="dir">Calle, número y referencias</label>
-          <input id="dir" name="direccion" autocomplete="street-address" maxlength="160" placeholder="Ej. Calle Tulum 25, casa verde" required>
-
-          <label for="col">Colonia o supermanzana</label>
-          <input id="col" name="colonia" maxlength="80" list="colonias" autocomplete="off" required>
-          <datalist id="colonias"></datalist>
-
           <fieldset class="opts" id="zona">
-            <legend>Zona de entrega</legend>
-            <label class="opt"><input type="radio" name="zona" value="centrica"><span><b>Zona céntrica</b><i data-envio="centrica">$45</i></span></label>
-            <label class="opt"><input type="radio" name="zona" value="extendida"><span><b>Zona extendida</b><i data-envio="extendida">$65</i></span></label>
+            <legend>¿Cómo lo recibes?</legend>
+            <label class="opt"><input type="radio" name="zona" value="centrica"><span><b>Envío zona céntrica</b><i data-envio="centrica">$45</i></span></label>
+            <label class="opt"><input type="radio" name="zona" value="extendida"><span><b>Envío zona extendida</b><i data-envio="extendida">$65</i></span></label>
             <label class="opt"><input type="radio" name="zona" value="nose"><span><b>No sé mi zona</b><i>te confirmamos</i></span></label>
-            <p class="help" id="zonahelp" hidden></p>
+            <label class="opt"><input type="radio" name="zona" value="recoger"><span><b>Paso a recoger</b><i>sin costo</i></span></label>
+            <p class="help">Zona extendida: Huayacán, Zona Hotelera, Ejido Isla Mujeres, Avante, Milagros y Puerto Juárez. El resto de Cancún es zona céntrica. Envío gratis en pedidos desde $750.</p>
           </fieldset>
 
-          <label for="dia">¿Para cuándo?</label>
+          <div class="paybox" id="recogenota" hidden>
+            <p>Recoges en <b>Región 103, Mza 27, Lote 13</b>, a partir de la 1 pm. Te confirmamos por WhatsApp cuando esté listo.</p>
+          </div>
+
+          <div id="domicilio">
+            <label for="dir">Calle, número y referencias</label>
+            <input id="dir" name="direccion" autocomplete="street-address" maxlength="160" placeholder="Ej. Calle Tulum 25, casa verde">
+
+            <label for="col">Colonia o supermanzana</label>
+            <input id="col" name="colonia" maxlength="80" autocomplete="off" placeholder="Ej. SM 15, Huayacán">
+          </div>
+
+          <label for="dia">¿Para qué día?</label>
           <select id="dia" name="entrega"><option>Lo antes posible</option><option>Mañana</option><option>Otro día (lo escribo en notas)</option></select>
-          <p class="help" id="horario" hidden></p>
+          <p class="help">Entregamos de domingo a viernes desde las 5:30 pm. Para recoger, desde la 1 pm. Pedidos para el día siguiente, hasta las 10 pm.</p>
 
           <fieldset class="opts" id="pago">
             <legend>¿Cómo vas a pagar?</legend>
-            <label class="opt"><input type="radio" name="pago" value="transferencia"><span><b>Transferencia</b><i>mandas tu comprobante</i></span></label>
+            <label class="opt"><input type="radio" name="pago" value="transferencia"><span><b>Transferencia</b><i>al recibir</i></span></label>
             <label class="opt"><input type="radio" name="pago" value="efectivo"><span><b>Efectivo al recibir</b><i>te llevamos cambio</i></span></label>
             <label class="opt"><input type="radio" name="pago" value="tarjeta"><span><b>Tarjeta al recibir</b><i id="tarjetai">llevamos terminal</i></span></label>
           </fieldset>
 
           <div class="paybox" id="pay-transferencia" hidden>
-            <p>Al confirmar te mostramos los datos para transferir. Manda tu comprobante en el mismo chat de WhatsApp.</p>
+            <p>Pagas al recibir tu pedido. Te mandamos los datos por WhatsApp y nos envías la foto del comprobante en el mismo chat.</p>
           </div>
           <div class="paybox" id="pay-efectivo" hidden>
             <label for="conc">¿Con cuánto vas a pagar?</label>
@@ -155,7 +155,7 @@
             <p class="help" id="cambio" aria-live="polite"></p>
           </div>
           <div class="paybox" id="pay-tarjeta" hidden>
-            <p>El repartidor lleva terminal. Aceptamos débito y crédito.</p>
+            <p>Tu pedido le avisa al repartidor que lleve terminal. Sin comisión.</p>
           </div>
 
           <label for="nota">Notas <span class="opt-l">(opcional)</span></label>
@@ -214,11 +214,14 @@
   <div class="in">
     <div><h2 id="faq-t">Preguntas frecuentes</h2><p class="intro">¿Te quedó otra duda? Escríbenos al <a href="https://wa.me/529988963685">998 896 3685</a>.</p></div>
     <div>
-      <details open><summary>¿Cuánto cuesta el envío?</summary><p>$45 en zona céntrica y $65 en zonas extendidas de Cancún. Si no sabes tu zona, elige «No sé mi zona» y te confirmamos por WhatsApp.</p></details>
-      <details><summary>¿Cómo puedo pagar?</summary><p>Por transferencia (mandas tu comprobante en el chat), en efectivo al recibir (te llevamos cambio) o con tarjeta al recibir (el repartidor lleva terminal).</p></details>
+      <details open><summary>¿Cuánto cuesta el envío?</summary><p>$45 en zona céntrica y $65 en zona extendida (Huayacán, Zona Hotelera, Ejido Isla Mujeres, Avante, Milagros y Puerto Juárez). En pedidos desde $750 el envío es gratis. Por ahora solo entregamos en Cancún.</p></details>
+      <details><summary>¿Qué días y a qué hora entregan?</summary><p>De domingo a viernes, a domicilio desde las 5:30 pm. Puedes pedir para el mismo día o para el día siguiente hasta las 10 pm.</p></details>
+      <details><summary>¿Puedo pasar a recoger?</summary><p>Sí, sin costo: en Región 103, Mza 27, Lote 13, a partir de la 1 pm. Elige «Paso a recoger» al armar tu pedido.</p></details>
+      <details><summary>¿Cómo puedo pagar?</summary><p>Por transferencia al recibir (nos mandas la foto del comprobante por WhatsApp), en efectivo al recibir (te llevamos cambio) o con tarjeta al recibir, sin comisión.</p></details>
+      <details><summary>¿Cuánto duran?</summary><p>De 7 a 10 días en refrigeración y hasta 1 mes congelados.</p></details>
+      <details><summary>¿Cuándo los tomo?</summary><p>Los shots y los jugos, en ayunas. Las avenas, de desayuno o de merienda, como prefieras.</p></details>
       <details><summary>¿Por qué me piden mi ubicación?</summary><p>Para que el repartidor llegue directo a tu puerta. Después de mandar tu pedido, compártela en el mismo chat de WhatsApp con «Enviar mi ubicación actual».</p></details>
-      <details><summary>¿Cómo guardo las bolsitas?</summary><p>En el congelador. Cuando quieras tu licuado, vacías la bolsita en la licuadora con tu líquido favorito.</p></details>
-      <details><summary>¿Hacen jugos personalizados?</summary><p>Sí. Pide el paquete «A tu gusto» y escribe en las notas qué frutas y verduras quieres.</p></details>
+      <details><summary>¿Hacen jugos personalizados?</summary><p>Sí, a partir del paquete semanal. Pide «A tu gusto, 7 bolsitas» y escribe en las notas qué frutas y verduras quieres.</p></details>
     </div>
   </div>
 </section>
@@ -227,7 +230,8 @@
 <footer>
   <div class="in">
     <div><span class="logo">Raíz Verde</span>Congelamos la frescura, conservamos los nutrientes.<br>Cancún, Quintana Roo</div>
-    <div>Pedidos por WhatsApp: <a href="https://wa.me/529988963685"><b>998 896 3685</b></a><br>TikTok: <a href="https://www.tiktok.com/@jennifer.can5">@jennifer.can5</a></div>
+    <div>Pedidos por WhatsApp: <a href="https://wa.me/529988963685"><b>998 896 3685</b></a><br>TikTok: <a href="https://www.tiktok.com/@jennifer.can5">@jennifer.can5</a><br>Redes: @raizverdecancun</div>
+    <div>Entregas de domingo a viernes desde las 5:30 pm<br>Recoge en Región 103, Mza 27, Lote 13, desde la 1 pm</div>
   </div>
 </footer>
 

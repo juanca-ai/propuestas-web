@@ -14,20 +14,25 @@
     enPrueba: true,
 
     envio: { centrica: 45, extendida: 65 },
+    envioGratisDesde: 750,    // en productos; 0 = nunca gratis
 
-    // Pendiente de la encuesta. Ej.: centrica: ['SM 15', 'SM 22', 'Centro'].
-    // Si la colonia que escribe el cliente está en una lista, la zona se marca sola.
-    colonias: { centrica: [], extendida: [] },
+    // Zona extendida según la encuesta. Si la colonia que escribe el cliente contiene
+    // alguna de estas palabras, se marca sola. Lo demás de Cancún es zona céntrica.
+    extendida: ['Huayacán', 'Zona Hotelera', 'Ejido Isla Mujeres', 'Avante', 'Milagros', 'Puerto Juárez'],
 
-    pedidoMinimo: 0,          // en pesos, solo productos. 0 = sin mínimo
-    comisionTarjeta: 0,       // porcentaje, ej. 3.5. 0 = sin comisión
+    recoger: { lugar: 'Región 103, Mza 27, Lote 13', desde: '1 pm' },
 
-    // Pendiente de la encuesta. Mientras diga PENDIENTE no se muestran.
+    pedidoMinimo: 0,          // en pesos, solo productos. 0 = sin mínimo ("desde una pieza")
+    comisionTarjeta: 0,       // porcentaje. Encuesta: sin comisión
+
+    // Encuesta: datos en blanco. Mientras diga PENDIENTE, se le dice al cliente que se los mandan por WhatsApp.
     banco: { Banco: 'PENDIENTE', Titular: 'PENDIENTE', CLABE: 'PENDIENTE', Tarjeta: '' },
 
-    // Opciones de "¿Para cuándo?". Vacío = se quedan las del HTML.
-    entregas: [],
-    horario: ''               // ej. 'Entregamos de lunes a sábado de 9 a 2. Pedidos del día hasta las 8 pm.'
+    // Días de entrega: 0 = domingo … 6 = sábado. Encuesta: domingo a viernes.
+    diasEntrega: [0, 1, 2, 3, 4, 5],
+    corteMismoDia: 15,        // hora (Cancún) hasta la que se acepta "Hoy". SUPUESTO: confirmar con Jenni
+    corteDiaSiguiente: 22,    // después de las 10 pm ya no se acepta "Mañana"
+    diasAdelante: 7
   };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -97,9 +102,10 @@
     var sub = 0, piezas = 0;
     ls.forEach(function (i) { piezas += cart[i.id]; if (i.p) sub += i.p * cart[i.id]; });
     var zona = val('zona');
-    var envio = !ls.length ? 0 : (zona === 'centrica' || zona === 'extendida') ? CONFIG.envio[zona] : null;
+    var gratis = !!CONFIG.envioGratisDesde && sub >= CONFIG.envioGratisDesde;
+    var envio = !ls.length || zona === 'recoger' ? 0 : (zona === 'centrica' || zona === 'extendida') ? (gratis ? 0 : CONFIG.envio[zona]) : null;
     var com = val('pago') === 'tarjeta' && CONFIG.comisionTarjeta ? Math.round((sub + (envio || 0)) * CONFIG.comisionTarjeta) / 100 : 0;
-    return { ls: ls, sub: sub, piezas: piezas, zona: zona, envio: envio, com: Math.round(com), total: sub + (envio || 0) + Math.round(com) };
+    return { ls: ls, sub: sub, piezas: piezas, zona: zona, envio: envio, gratis: gratis, com: Math.round(com), total: sub + (envio || 0) + Math.round(com) };
   }
   function render() {
     var t = totals();
@@ -118,7 +124,8 @@
     $('#empty').hidden = t.ls.length > 0;
     $('#count').textContent = t.piezas ? (t.piezas === 1 ? '1 producto' : t.piezas + ' productos') : 'vacía';
     $('#sub').textContent = money(t.sub);
-    $('#env').textContent = !t.ls.length ? '—' : t.envio === null ? (t.zona === 'nose' ? 'por confirmar' : 'elige tu zona') : money(t.envio);
+    $('#env').textContent = !t.ls.length ? '—' : t.zona === 'recoger' ? 'recoges tú' : t.envio === null ? (t.zona === 'nose' ? 'por confirmar' : 'elige cómo recibes') : t.envio === 0 ? 'gratis' : money(t.envio);
+    $('#gratis').textContent = !t.ls.length || t.zona === 'recoger' || !CONFIG.envioGratisDesde ? '' : t.gratis ? 'Tu envío es gratis.' : 'Te faltan ' + money(CONFIG.envioGratisDesde - t.sub) + ' para envío gratis.';
     $('#comrow').hidden = !t.com;
     $('#com').textContent = money(t.com);
     $('#tot').textContent = money(t.total) + (t.ls.length && t.envio === null ? ' + envío' : '');
@@ -131,24 +138,20 @@
   /* ---------- formulario ---------- */
   function initForm() {
     $$('[data-envio]').forEach(function (e) { e.textContent = money(CONFIG.envio[e.dataset.envio]); });
+    safe(fillDays, 'days');
     if (CONFIG.comisionTarjeta) $('#tarjetai').textContent = 'llevamos terminal · +' + CONFIG.comisionTarjeta + '%';
-    if (CONFIG.entregas.length) $('#dia').innerHTML = CONFIG.entregas.map(function (o) { return '<option>' + o.replace(/</g, '&lt;') + '</option>'; }).join('');
-    if (CONFIG.horario) { $('#horario').textContent = CONFIG.horario; $('#horario').hidden = false; }
-
-    var all = CONFIG.colonias.centrica.concat(CONFIG.colonias.extendida);
-    $('#colonias').innerHTML = all.map(function (c) { return '<option value="' + c.replace(/"/g, '&quot;') + '">'; }).join('');
-    if (all.length) { $('#zonahelp').textContent = 'Si tu colonia está en la lista, la zona se marca sola.'; $('#zonahelp').hidden = false; }
     $('#col').addEventListener('input', function () {
       var c = norm(this.value);
-      ['centrica', 'extendida'].forEach(function (z) {
-        if (CONFIG.colonias[z].some(function (x) { return norm(x) === c; })) { $('input[name=zona][value=' + z + ']').checked = true; render(); }
-      });
+      if (c.length > 3 && CONFIG.extendida.some(function (x) { return c.indexOf(norm(x)) > -1; })) {
+        var z = $('input[name=zona][value=extendida]'); if (!z.checked) { z.checked = true; render(); }
+      }
     });
 
     $('#f').addEventListener('change', function (e) {
       if (e.target.name === 'pago') {
         ['transferencia', 'efectivo', 'tarjeta'].forEach(function (p) { $('#pay-' + p).hidden = e.target.value !== p; });
       }
+      if (e.target.name === 'zona') { var rec = e.target.value === 'recoger'; $('#domicilio').hidden = rec; $('#recogenota').hidden = !rec; }
       if (e.target.name === 'zona' || e.target.name === 'pago') { e.target.closest('fieldset').removeAttribute('aria-invalid'); render(); }
       if (current) backToForm();
       if ($('#err').textContent) $('#err').textContent = '';
@@ -207,9 +210,10 @@
     if (!t.ls.length) return { el: $('#menu-t'), msg: 'Tu bolsita está vacía. Agrega al menos un producto del menú.' };
     if (CONFIG.pedidoMinimo && t.sub < CONFIG.pedidoMinimo) return { el: $('#menu-t'), msg: 'El pedido mínimo es de ' + money(CONFIG.pedidoMinimo) + ' en productos. Te faltan ' + money(CONFIG.pedidoMinimo - t.sub) + '.' };
     if (!$('#nom').value.trim()) return bad($('#nom'), 'Escribe tu nombre para saber de quién es el pedido.');
-    if (!$('#dir').value.trim()) return bad($('#dir'), 'Escribe tu calle y número para la entrega.');
-    if (!$('#col').value.trim()) return bad($('#col'), 'Escribe tu colonia o supermanzana.');
-    if (!t.zona) return { el: bad($('#zona'), '').el.querySelector('input'), msg: 'Elige tu zona de entrega. Si no la sabes, marca «No sé mi zona».' };
+    var rec = t.zona === 'recoger';
+    if (!t.zona) return { el: bad($('#zona'), '').el.querySelector('input'), msg: 'Elige cómo recibes tu pedido. Si no sabes tu zona, marca «No sé mi zona».' };
+    if (!rec && !$('#dir').value.trim()) return bad($('#dir'), 'Escribe tu calle y número para la entrega.');
+    if (!rec && !$('#col').value.trim()) return bad($('#col'), 'Escribe tu colonia o supermanzana.');
     var pago = val('pago');
     if (!pago) return { el: bad($('#pago'), '').el.querySelector('input'), msg: 'Elige cómo vas a pagar.' };
     if (pago === 'efectivo') {
@@ -230,19 +234,19 @@
     });
     L.push('');
     L.push('Productos: ' + money(t.sub));
-    L.push(t.envio === null ? 'Envío: por confirmar (no sé mi zona)' : 'Envío zona ' + (t.zona === 'centrica' ? 'céntrica' : 'extendida') + ': ' + money(t.envio));
+    if (t.zona === 'recoger') L.push('Envío: paso a recoger');
+    else L.push(t.envio === null ? 'Envío: por confirmar (no sé mi zona)' : 'Envío zona ' + (t.zona === 'centrica' ? 'céntrica' : 'extendida') + ': ' + (t.envio === 0 ? 'gratis' : money(t.envio)));
     if (t.com) L.push('Comisión tarjeta: ' + money(t.com));
     L.push('*Total: ' + money(t.total) + (t.envio === null ? ' + envío' : '') + '*');
     L.push('');
     L.push('Nombre: ' + d.nombre);
-    L.push('Dirección: ' + d.direccion + ', ' + d.colonia);
-    L.push('Para cuándo: ' + d.entrega);
-    if (d.pago === 'transferencia') L.push('Pago: Transferencia (mando mi comprobante por aquí)');
+    if (t.zona === 'recoger') L.push('*Paso a recoger* a ' + CONFIG.recoger.lugar + ': ' + d.entrega);
+    else { L.push('Dirección: ' + d.direccion + ', ' + d.colonia); L.push('Entrega: ' + d.entrega); }
+    if (d.pago === 'transferencia') L.push('Pago: Transferencia al recibir (mando mi comprobante por aquí)');
     if (d.pago === 'efectivo') L.push('Pago: Efectivo, ' + (d.pagaCon === 'exacto' ? 'pago con el monto exacto' : 'pago con ' + money(d.pagaCon) + (t.envio === null ? '' : ' (cambio: ' + money(d.pagaCon - t.total) + ')')));
-    if (d.pago === 'tarjeta') L.push('Pago: *PAGA CON TARJETA* (traer terminal)');
+    if (d.pago === 'tarjeta') L.push('Pago: *PAGA CON TARJETA*' + (t.zona === 'recoger' ? '' : ' (traer terminal)'));
     if (d.notas) L.push('Notas: ' + d.notas);
-    L.push('');
-    L.push('Ahorita te comparto mi ubicación actual.');
+    if (t.zona !== 'recoger') { L.push(''); L.push('Ahorita te comparto mi ubicación actual.'); }
     return L.join('\n');
   }
 
@@ -270,11 +274,11 @@
     if (bad) { if (bad.el) { bad.el.focus({ preventScroll: true }); bad.el.scrollIntoView({ block: 'center' }); } return; }
 
     var d = {
-      nombre: $('#nom').value.trim(), direccion: $('#dir').value.trim(), colonia: $('#col').value.trim(),
+      nombre: $('#nom').value.trim(), direccion: val('zona') === 'recoger' ? '' : $('#dir').value.trim(), colonia: val('zona') === 'recoger' ? '' : $('#col').value.trim(),
       entrega: $('#dia').value, pago: val('pago'), notas: $('#nota').value.trim(),
       pagaCon: val('pago') !== 'efectivo' ? '' : ($('#f').dataset.exacto === '1' ? 'exacto' : Number($('#conc').value))
     };
-    try { localStorage.setItem('rv-datos', JSON.stringify({ nom: d.nombre, dir: d.direccion, col: d.colonia })); } catch (x) {}
+    try { localStorage.setItem('rv-datos', JSON.stringify({ nom: d.nombre, dir: $('#dir').value.trim(), col: $('#col').value.trim() })); } catch (x) {}
 
     var productos = t.ls.map(function (i) { return (i.max === 1 ? '' : cart[i.id] + ' × ') + i.n; }).join('; ');
     var key = JSON.stringify([cart, d, t.total]);
@@ -284,7 +288,7 @@
       btn.removeAttribute('aria-busy'); btn.textContent = 'Confirmar pedido';
       try { sessionStorage.setItem('rv-last', JSON.stringify({ key: key, folio: folio })); } catch (x) {}
       current = { folio: folio };
-      showListo(folio, buildMsg(folio, t, d), d.pago);
+      showListo(folio, buildMsg(folio, t, d), d.pago, t.zona === 'recoger');
     };
     if (last && last.key === key) return finish(last.folio); // mismo pedido: mismo folio, sin registrar doble
     // si corrigió el pedido antes de mandarlo, se actualiza la misma fila y conserva su folio
@@ -294,14 +298,14 @@
     register({
       nombre: d.nombre, productos: productos, piezas: t.piezas, subtotal: t.sub,
       envio: t.envio === null ? 'por confirmar' : t.envio, comision: t.com, total: t.total,
-      zona: t.zona === 'centrica' ? 'Céntrica' : t.zona === 'extendida' ? 'Extendida' : 'No sabe',
+      zona: { centrica: 'Céntrica', extendida: 'Extendida', nose: 'No sabe', recoger: 'Recoge' }[t.zona],
       direccion: d.direccion, colonia: d.colonia, entrega: d.entrega,
       pago: { transferencia: 'Transferencia', efectivo: 'Efectivo', tarjeta: 'Tarjeta' }[d.pago],
       pagaCon: d.pagaCon, notas: d.notas, reemplaza: reemplaza, web: $('#web').value
     }).then(function (folio) { finish(folio || (last && !last.enviado && last.folio) || localFolio()); });
   }
 
-  function showListo(folio, msg, pago) {
+  function showListo(folio, msg, pago, rec) {
     $('#armar').hidden = true; $('#listo').hidden = false;
     $('#foliot').textContent = 'Pedido web #' + folio;
     $('#nexttxt').textContent = 'Falta un paso: mándalo por WhatsApp para que llegue a Raíz Verde.';
@@ -310,6 +314,7 @@
     $('#ubic').classList.remove('now');
     $('#ubic b').textContent = 'Después, comparte tu ubicación actual';
     $('#otro').hidden = true;
+    $('#ubic').hidden = !!rec;
 
     var b = CONFIG.banco, rows = Object.keys(b).filter(function (k) { return !pendiente(b[k]); });
     $('#banco').hidden = pago !== 'transferencia';
@@ -326,6 +331,25 @@
   function backToForm() {
     current = null;
     $('#listo').hidden = true; $('#armar').hidden = false;
+  }
+
+  /* ---------- días de entrega (hora de Cancún) ---------- */
+  function fillDays() {
+    var parts = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Cancun', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23' })
+      .formatToParts(new Date()).forEach(function (x) { parts[x.type] = Number(x.value); });
+    var hoy = Date.UTC(parts.year, parts.month - 1, parts.day), hora = parts.hour;
+    var fmt = new Intl.DateTimeFormat('es-MX', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
+    var opts = [];
+    for (var i = 0; i <= CONFIG.diasAdelante; i++) {
+      var d = new Date(hoy + i * 864e5);
+      if (CONFIG.diasEntrega.indexOf(d.getUTCDay()) < 0) continue;
+      if (i === 0 && hora >= CONFIG.corteMismoDia) continue;
+      if (i === 1 && hora >= CONFIG.corteDiaSiguiente) continue;
+      var f = fmt.format(d).replace(',', '');
+      opts.push(i === 0 ? 'Hoy, ' + f : i === 1 ? 'Mañana, ' + f : f.charAt(0).toUpperCase() + f.slice(1));
+    }
+    if (opts.length) $('#dia').innerHTML = opts.map(function (o) { return '<option>' + o + '</option>'; }).join('');
   }
 
   /* ---------- navegación: chips activos, barra móvil ---------- */
