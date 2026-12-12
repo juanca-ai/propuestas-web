@@ -14,10 +14,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/portada.webp">
-<link rel="stylesheet" href="styles.css?v=20261212d">
-<script defer src="main.js?v=20261212d"></script>
+<link rel="stylesheet" href="styles.css?v=20261213d">
+<script defer src="lib/lenis.min.js?v=20261213d"></script>
+<script defer src="main.js?v=20261213d"></script>
+<script defer src="fx.js?v=20261213d"></script>
+<script>document.documentElement.classList.add('fx');try{if(sessionStorage.getItem('rv-intro'))document.documentElement.classList.add('no-intro')}catch(e){}</script>
 </head>
 <body class="prueba">
+<div class="splash" aria-hidden="true">
+  <div class="intro-in">
+    <svg class="intro-leaf" viewBox="0 0 40 40"><path class="st" d="M20 36V18"/><path class="lf1" d="M20 20C10 20 6 12 7 5c8 0 13 5 13 15Z"/><path class="lf2" d="M20 24c8 0 13-6 12-13-7 0-12 4-12 13Z"/><path class="bs" d="M13 36h14"/></svg>
+    <p class="intro-name">Raíz Verde</p>
+    <p class="intro-tag">Congelamos la frescura, conservamos los nutrientes</p>
+    <span class="intro-zip"></span>
+  </div>
+</div>
+<div class="progress" aria-hidden="true"><span></span></div>
 <a class="skip" href="#menu">Ir al menú</a>
 <p class="aviso" id="aviso">Estamos estrenando la página: los precios con * todavía se están confirmando.</p>
 
@@ -31,69 +43,87 @@
 
 <main>
 <section class="hero" id="inicio">
-  <img src="img/portada.webp" width="900" height="1200" fetchpriority="high" alt="Paquete de 7 shots de Raíz Verde, de betabel y de cúrcuma, sellado al vacío">
+  <div class="hero-media" data-tilt-hero>
+    <div class="hero-card"><img src="img/portada.webp" width="900" height="1200" fetchpriority="high" alt="Paquete de 7 shots de Raíz Verde, de betabel y de cúrcuma, sellado al vacío"></div>
+    <a class="sticker s1" href="#c-refil"><small>Refil semanal</small><b>$210</b></a>
+    <a class="sticker s2" href="#preguntas"><b>Envío gratis</b><small>desde $750</small></a>
+  </div>
   <div class="copy in">
-    <h1>Salud fácil y sin complicaciones</h1>
+    <h1 data-split>Salud fácil y sin complicaciones</h1>
     <p>Congelamos la frescura, conservamos los nutrientes. Avenas trasnochadas, bolsitas listas para tu licuado y shots naturales, a domicilio en Cancún.</p>
     <div class="cta"><a class="btn cur" href="#menu">Armar mi pedido</a><a class="btn ghost" href="#shots">¿Cuándo tomar mis shots?</a></div>
   </div>
 </section>
 
+<div class="ticker" aria-hidden="true"><div class="ticker-track">
+  <span>Congelamos la frescura</span><i></i><span>Conservamos los nutrientes</span><i></i><span>Envío gratis desde $750</span><i></i><span>Pide hasta las 10 pm para mañana</span><i></i><span>Paso a recoger sin costo</span><i></i>
+  <span>Congelamos la frescura</span><i></i><span>Conservamos los nutrientes</span><i></i><span>Envío gratis desde $750</span><i></i><span>Pide hasta las 10 pm para mañana</span><i></i><span>Paso a recoger sin costo</span><i></i>
+</div></div>
+
 <section class="steps" aria-label="Cómo pedir">
-  <ol class="in">
+  <ol class="in" data-reveal="stagger">
     <li><span><b>Llena tu bolsita</b>Elige lo que quieres para tu semana.</span></li>
     <li><span><b>Mándala por WhatsApp</b>Tu pedido se escribe solo, con su folio.</span></li>
     <li><span><b>Comparte tu ubicación</b>En el mismo chat, y te lo llevamos a casa.</span></li>
   </ol>
 </section>
 
-<section id="menu" aria-labelledby="menu-t">
+<section id="menu" aria-labelledby="menu-t" tabindex="-1">
   <div class="in shop">
     <div class="catalog">
-      <h2 id="menu-t">El menú</h2>
+      <h2 id="menu-t" data-reveal>El menú</h2>
       <p class="intro">Todo se prepara con ingredientes naturales. Agrega lo que quieras y tu bolsita se va llenando.</p>
       <nav class="chips" aria-label="Categorías">
-        <a href="#c-avenas">Avenas</a><a href="#c-bolsitas">Bolsitas</a><a href="#c-shots">Shots</a><a href="#c-refil">Refil</a><a href="#c-asesorias">Asesorías</a>
+        <a href="#c-avenas">Avenas</a><a href="#c-jugos">Jugos</a><a href="#c-shots">Shots</a><a href="#c-refil">Refil</a><a href="#c-asesorias">Asesorías</a>
       </nav>
 
-      <section class="cat" id="c-avenas" aria-labelledby="h-avenas">
-        <div class="cathead"><img src="img/avena.webp" alt="" width="900" height="900" loading="lazy"><div><h3 id="h-avenas">Avenas trasnochadas</h3><p>Avena, chía, leche de almendras y yogur griego, con el topping que elijas. Listas para tu desayuno.</p></div></div>
+      <section class="cat" data-reveal id="c-avenas" aria-labelledby="h-avenas">
+        <div class="cathead"><div class="tilt"><img src="img/avena.webp" alt="" width="900" height="900" loading="lazy"></div><div><h3 id="h-avenas">Avenas trasnochadas</h3><p>Avena, chía, leche de almendras y yogur griego, con el topping que elijas. Listas para tu desayuno.</p></div></div>
         <ul class="list">
-          <li data-id="a1" data-precio="65" class="muestra"><div><h4>Plátano y crema de cacahuate</h4><p>Con plátano, crema de cacahuate y nueces.</p></div><span class="price">$65</span></li>
-          <li data-id="a2" data-precio="65" class="muestra"><div><h4>Frutos rojos y almendras</h4><p>Con fresa, frambuesa, mora y almendras. Se conserva de 4 a 5 días en refrigeración.</p></div><span class="price">$65</span></li>
+          <li data-id="a1" data-precio="70"><div><h4>Plátano y crema de cacahuate</h4><p>Con plátano, crema de cacahuate y nueces.</p></div><span class="price">$70</span></li>
+          <li data-id="a2" data-precio="70"><div><h4>Frutos rojos y almendras</h4><p>Con fresa, frambuesa, mora y almendras. Se conserva de 4 a 5 días en refrigeración.</p></div><span class="price">$70</span></li>
+          <li data-id="a5" data-precio="205"><div><h4>Paquete de 3 avenas</h4><p>Combina los sabores que quieras; dinos cuáles en las notas.</p></div><span class="price">$205</span></li>
+          <li data-id="a6" data-precio="260"><div><h4>Paquete de 4 avenas <span class="flag">ahorras $20</span></h4><p>Combina los sabores que quieras; dinos cuáles en las notas.</p></div><span class="price">$260</span></li>
           <li data-id="a3" data-precio="55"><div><h4>Avena Kids</h4><p>Pensada para los pequeños de la casa, con yogur y fruta.</p></div><span class="price">$55</span></li>
           <li data-id="a4" data-precio="135"><div><h4>Paquete Kids de 3 <span class="flag">ahorras $30</span></h4><p>Tres avenas Kids para la semana.</p></div><span class="price">$135</span></li>
         </ul>
       </section>
 
-      <section class="cat" id="c-bolsitas" aria-labelledby="h-bolsitas">
-        <div class="cathead"><img src="img/bolsitas.webp" alt="" width="900" height="900" loading="lazy"><div><h3 id="h-bolsitas">Bolsitas para licuado</h3><p>Fruta y verdura picada, lista para congelar. Vacías la bolsita en la licuadora con agua o tu leche favorita. Paquetes de 7, uno para cada día.</p></div></div>
+      <section class="cat" data-reveal id="c-jugos" aria-labelledby="h-jugos">
+        <div class="cathead"><div class="tilt"><img src="img/bolsitas.webp" alt="" width="900" height="900" loading="lazy"></div><div><h3 id="h-jugos">Jugos en bolsita</h3><p>Fruta y verdura picada y congelada. Vacías la bolsita en la licuadora con agua y listo. Elige por pieza, por semana (7 bolsitas) o para 21 días.</p></div></div>
         <ul class="list">
-          <li data-id="b1" data-precio="320" class="muestra"><div><h4>Jugo Verde Clásico, 7 bolsitas</h4><p>Pepino, nopal, apio, espinaca y piña.</p></div><span class="price">$320</span></li>
-          <li data-id="b2" data-precio="320" class="muestra"><div><h4>Jugo Rojo Antioxidante, 7 bolsitas</h4><p>Fresa, manzana, betabel y zanahoria.</p></div><span class="price">$320</span></li>
-          <li data-id="b3" data-precio="360" class="muestra"><div><h4>A tu gusto, 7 bolsitas</h4><p>Jugo personalizado: tú eliges las frutas y verduras. Escríbelas en las notas del pedido.</p></div><span class="price">$360</span></li>
+          <li class="sub"><h4>Clásicos</h4><p>En 21 días puedes combinar sabores clásicos: dinos cuáles en las notas.</p></li>
+          <li data-id="j1" data-variantes="Pieza:40:20|Semana, 7 bolsitas:260:10|21 días:750:3"><div><h4>Verde Clásico</h4><p>Pepino, nopal, apio, espinaca y piña.</p></div><span class="price"></span></li>
+          <li data-id="j2" data-variantes="Pieza:40:20|Semana, 7 bolsitas:260:10|21 días:750:3"><div><h4>Rojo Antioxidante</h4><p>Fresa, manzana, betabel y zanahoria.</p></div><span class="price"></span></li>
+          <li data-id="j3" data-variantes="Pieza:40:20|Semana, 7 bolsitas:260:10|21 días:750:3"><div><h4>Tropical</h4><p>Jengibre, naranja, piña y pepino.</p></div><span class="price"></span></li>
+          <li class="sub"><h4>VIP y especiales</h4></li>
+          <li data-id="j4" data-variantes="Pieza:45:20|Semana, 7 bolsitas:295:10|21 días:799:3"><div><h4>VIP Rojo</h4></div><span class="price"></span></li>
+          <li data-id="j5" data-variantes="Pieza:45:20|Semana, 7 bolsitas:295:10|21 días:799:3"><div><h4>VIP Verde</h4></div><span class="price"></span></li>
+          <li data-id="j6" data-variantes="Pieza:45:20|Semana, 7 bolsitas:295:10|21 días:799:3"><div><h4>Vital Rojo</h4></div><span class="price"></span></li>
+          <li data-id="j7" data-variantes="Pieza:45:20|Semana, 7 bolsitas:295:10|21 días:799:3"><div><h4>Berry Glow</h4></div><span class="price"></span></li>
+          <li data-id="b3" data-precio="" data-max="1"><div><h4>Jugo a tu gusto</h4><p>Tú eliges las frutas y verduras. Agrégalo y escríbelas en las notas; te pasamos el precio.</p></div><span class="price quote">Se cotiza</span></li>
         </ul>
       </section>
 
-      <section class="cat" id="c-shots" aria-labelledby="h-shots">
-        <div class="cathead"><img src="img/shots.webp" alt="" width="900" height="900" loading="lazy"><div><h3 id="h-shots">Shots de 2 oz</h3><p>Pequeños en tamaño, grandes en nutrientes. Agítalos fuerte antes de tomar.</p></div></div>
+      <section class="cat" data-reveal id="c-shots" aria-labelledby="h-shots">
+        <div class="cathead"><div class="tilt"><img src="img/shots.webp" alt="" width="900" height="900" loading="lazy"></div><div><h3 id="h-shots">Shots de 2 oz</h3><p>Pequeños en tamaño, grandes en nutrientes. Agítalos fuerte antes de tomar.</p></div></div>
         <ul class="list">
-          <li data-id="s1" data-precio="35" class="muestra"><div><h4>Cúrcuma y jengibre</h4><p>Con zanahoria, naranja y pimienta. Ideal en ayunas, a primera hora.</p></div><span class="price">$35</span></li>
-          <li data-id="s2" data-precio="35" class="muestra"><div><h4>Betabel pre-workout</h4><p>Betabel, zanahoria, naranja, jengibre y pimienta negra. Antes de entrenar o a media tarde.</p></div><span class="price">$35</span></li>
-          <li data-id="s3" data-precio="38" class="muestra"><div><h4>Betabel con cúrcuma</h4><p>Lo mejor de los dos en un solo shot.</p></div><span class="price">$38</span></li>
-          <li data-id="s4" data-precio="220" class="muestra"><div><h4>Paquete de 7 shots <span class="flag">toda la semana</span></h4><p>Combina los sabores que quieras; dinos cuáles en las notas.</p></div><span class="price">$220</span></li>
+          <li data-id="s1" data-precio="40"><div><h4>Cúrcuma y jengibre</h4><p>Con zanahoria, naranja y pimienta. Ideal en ayunas, a primera hora.</p></div><span class="price">$40</span></li>
+          <li data-id="s2" data-precio="40"><div><h4>Betabel pre-workout</h4><p>Betabel, zanahoria, naranja, jengibre y pimienta negra. Antes de entrenar o a media tarde.</p></div><span class="price">$40</span></li>
+          <li data-id="s3" data-precio="40"><div><h4>Betabel con cúrcuma</h4><p>Lo mejor de los dos en un solo shot.</p></div><span class="price">$40</span></li>
+          <li data-id="s4" data-precio="210"><div><h4>Paquete semanal de 7 shots <span class="flag">ahorras $70</span></h4><p>Betabel y cúrcuma: dinos en las notas cuántos de cada uno.</p></div><span class="price">$210</span></li>
         </ul>
       </section>
 
-      <section class="cat" id="c-refil" aria-labelledby="h-refil">
-        <div class="cathead"><img src="img/refil.webp" alt="" width="900" height="1165" loading="lazy" class="tall"><div><h3 id="h-refil">Refil semanal</h3><p>Una botella con la cantidad de shot para tus 7 días. Una opción más ecológica.</p></div></div>
+      <section class="cat" data-reveal id="c-refil" aria-labelledby="h-refil">
+        <div class="cathead"><div class="tilt"><img src="img/refil.webp" alt="" width="900" height="1165" loading="lazy" class="tall"></div><div><h3 id="h-refil">Refil semanal</h3><p>Una botella con la cantidad de shot para tus 7 días. Una opción más ecológica.</p></div></div>
         <ul class="list">
           <li data-id="r1" data-precio="210"><div><h4>Refil cúrcuma y jengibre</h4><p>Inmune, digestivo y energía.</p></div><span class="price">$210</span></li>
           <li data-id="r2" data-precio="210"><div><h4>Refil betabel</h4><p>Circulación, hígado y antioxidante.</p></div><span class="price">$210</span></li>
         </ul>
       </section>
 
-      <section class="cat" id="c-asesorias" aria-labelledby="h-asesorias">
+      <section class="cat" data-reveal id="c-asesorias" aria-labelledby="h-asesorias">
         <div class="cathead noimg"><div><h3 id="h-asesorias">Asesorías personalizadas</h3><p>Te ayudamos a armar una rutina de alimentación que sí puedas seguir.</p></div></div>
         <ul class="list">
           <li data-id="x1" data-precio="" data-max="1"><div><h4>Asesoría personalizada</h4><p>Agrégala y te escribimos con los detalles y el costo.</p></div><span class="price quote">Se cotiza</span></li>
@@ -102,13 +132,14 @@
       <p class="note">* Precio por confirmar. El precio final te lo confirmamos en WhatsApp.</p>
     </div>
 
-    <aside class="bag" id="pedido" aria-labelledby="bagt" tabindex="-1">
+    <aside class="bag" id="pedido" aria-labelledby="bagt" tabindex="-1" data-lenis-prevent>
       <div class="zip" aria-hidden="true"></div>
+      <div class="sheet-top"><span class="grip" aria-hidden="true"></span><button type="button" class="sheet-x" id="sheetclose" aria-label="Cerrar tu bolsita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 
       <div id="armar">
         <div class="label"><h3 id="bagt">Tu bolsita</h3><span id="count">vacía</span></div>
         <ul class="lines" id="lines"></ul>
-        <p class="empty" id="empty">Todavía está vacía. Empieza con una avena o un paquete de shots.</p>
+        <div class="empty" id="empty"><p>Todavía está vacía. Empieza con una avena o un paquete de shots.</p><button type="button" class="link" id="vermenu">Ver el menú</button></div>
         <dl class="sums" id="sums">
           <div><dt>Productos</dt><dd id="sub">$0</dd></div>
           <div><dt>Envío</dt><dd id="env">elige tu zona</dd></div>
@@ -177,7 +208,7 @@
       </div>
 
       <div id="listo" hidden>
-        <div class="label"><h3 id="foliot" tabindex="-1">Pedido web</h3></div>
+        <div class="label"><h3 id="foliot" class="stamp" tabindex="-1">Pedido web</h3></div>
         <p class="next" id="nexttxt">Falta un paso: mándalo por WhatsApp para que llegue a Raíz Verde.</p>
         <div class="preview" id="prev"></div>
         <a class="btn wa" id="walink" href="https://wa.me/529988963685" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>Enviar pedido por WhatsApp</a>
@@ -208,9 +239,9 @@
   <div class="in">
     <img src="img/shots-pack.webp" width="900" height="900" loading="lazy" alt="Siete shots de cúrcuma de Raíz Verde con su etiqueta, sellados al vacío">
     <div>
-      <h2 id="shots-t">¿Cuándo tomar tus shots?</h2>
+      <h2 id="shots-t" data-reveal>¿Cuándo tomar tus shots?</h2>
       <p class="lead">Shots de 2 onzas con ingredientes naturales. Agítalo fuerte siempre: lo que se asienta en el fondo es la fruta pura, no un residuo.</p>
-      <div class="when">
+      <div class="when" data-reveal="stagger">
         <div class="a"><small>En ayunas, a primera hora</small><h3>Cúrcuma y jengibre</h3><p>Para empezar el día como parte de tu rutina.</p></div>
         <div class="b"><small>Antes de entrenar o a media tarde</small><h3>Betabel</h3><p>Para acompañar tu rutina de ejercicio.</p></div>
       </div>
@@ -220,7 +251,7 @@
 
 <section class="faq" id="preguntas" aria-labelledby="faq-t">
   <div class="in">
-    <div><h2 id="faq-t">Preguntas frecuentes</h2><p class="intro">¿Te quedó otra duda? Escríbenos al <a href="https://wa.me/529988963685">998 896 3685</a>.</p></div>
+    <div><h2 id="faq-t" data-reveal>Preguntas frecuentes</h2><p class="intro">¿Te quedó otra duda? Escríbenos al <a href="https://wa.me/529988963685">998 896 3685</a>.</p></div>
     <div>
       <details open><summary>¿Cuánto cuesta el envío?</summary><p>$45 en zona céntrica y $65 en zona extendida (Huayacán, Zona Hotelera, Ejido Isla Mujeres, Avante, Milagros y Puerto Juárez). En pedidos desde $750 el envío es gratis. Por ahora solo entregamos en Cancún.</p></details>
       <details><summary>¿Qué días y a qué hora entregan?</summary><p>De domingo a viernes, a domicilio desde las 5:30 pm. Puedes pedir para el mismo día o para el día siguiente hasta las 10 pm.</p></details>
@@ -229,7 +260,7 @@
       <details><summary>¿Cuánto duran?</summary><p>Los jugos y shots, de 7 a 10 días en refrigeración y hasta 1 mes congelados. Las avenas, de 4 a 5 días en refrigeración.</p></details>
       <details><summary>¿Cuándo los tomo?</summary><p>Los shots y los jugos, en ayunas. Las avenas, de desayuno o de merienda, como prefieras.</p></details>
       <details><summary>¿Por qué me piden mi ubicación?</summary><p>Para que el repartidor llegue directo a tu puerta. Después de mandar tu pedido, compártela en el mismo chat de WhatsApp con «Enviar mi ubicación actual».</p></details>
-      <details><summary>¿Hacen jugos personalizados?</summary><p>Sí, a partir del paquete semanal. Pide «A tu gusto, 7 bolsitas» y escribe en las notas qué frutas y verduras quieres.</p></details>
+      <details><summary>¿Hacen jugos personalizados?</summary><p>Sí, a partir del paquete semanal. Pide «Jugo a tu gusto» y escribe en las notas qué frutas y verduras quieres.</p></details>
     </div>
   </div>
 </section>
@@ -243,6 +274,8 @@
   </div>
 </footer>
 
+<div class="scrim" id="scrim"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <a class="bar" href="#pedido" data-go><span>Ver tu bolsita (<span class="cnt">0</span>)</span><span class="hand bt">$0</span></a>
 </body>
 </html>

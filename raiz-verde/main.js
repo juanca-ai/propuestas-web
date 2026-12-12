@@ -11,7 +11,7 @@
     registroURL: '',
 
     // false cuando todos los precios estén confirmados: quita el aviso y los asteriscos.
-    enPrueba: true,
+    enPrueba: false,
 
     envio: { centrica: 45, extendida: 65 },
     envioGratisDesde: 750,    // en productos; 0 = nunca gratis
@@ -48,8 +48,35 @@
 
   /* ---------- catálogo: lee los productos del HTML y agrega los controles ---------- */
   function initCatalog() {
+    $$('.list li[data-variantes]').forEach(function (li) { // pieza / semana / 21 días
+      if (li.querySelector('.sizes')) return;
+      var base = li.querySelector('h4').childNodes[0].textContent.trim();
+      var vs = li.dataset.variantes.split('|').map(function (v, k) { var x = v.split(':'); return { k: k, l: x[0], p: Number(x[1]), max: Number(x[2] || 20) }; });
+      var g = document.createElement('div');
+      g.className = 'sizes'; g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', 'Presentación de ' + base);
+      vs.forEach(function (v) {
+        items.push({ id: li.dataset.id + '-' + v.k, n: base + ' (' + v.l.toLowerCase() + ')', p: v.p, max: v.max, li: li });
+        var b = document.createElement('button');
+        b.type = 'button'; b.dataset.v = v.k; b.setAttribute('role', 'radio');
+        b.innerHTML = '<span></span><small></small>';
+        b.firstChild.textContent = v.l.replace(', 7 bolsitas', '');
+        b.lastChild.textContent = money(v.p);
+        g.appendChild(b);
+      });
+      li.querySelector('div').appendChild(g);
+      li.dataset.sel = vs.length > 1 ? 1 : 0; // la semana es lo más pedido
+      li.dataset.base = base;
+    });
     $$('.list li[data-id]').forEach(function (li) {
       if (li.querySelector('.qty,.toggle')) return; // idempotente
+      if (li.dataset.variantes) {
+        var q0 = document.createElement('span'), b0 = li.dataset.base;
+        q0.className = 'qty';
+        q0.innerHTML = '<button type="button" aria-label="Quitar uno de ' + b0 + '">−</button><output aria-live="polite" aria-label="Cantidad de ' + b0 + '">0</output><button type="button" aria-label="Agregar ' + b0 + '">+</button>';
+        li.appendChild(q0);
+        selVar(li);
+        return;
+      }
       var it = {
         id: li.dataset.id,
         n: li.querySelector('h4').childNodes[0].textContent.trim(),
@@ -78,16 +105,71 @@
 
     try { var saved = JSON.parse(localStorage.getItem('rv-cart') || '{}'); for (var k in saved) if (find(k)) cart[k] = Math.min(saved[k] | 0, find(k).max); } catch (e) {}
 
+    $('#menu').addEventListener('keydown', function (e) {
+      var b = e.target.closest('.sizes [data-v]'); if (!b) return;
+      var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (!d) return;
+      e.preventDefault();
+      var all = $$('[data-v]', b.parentNode), n = all[(all.indexOf(b) + d + all.length) % all.length];
+      n.click(); n.focus();
+    });
     $('#menu').addEventListener('click', function (e) {
+      var v = e.target.closest('[data-v]');
+      if (v) { var vl = v.closest('li'); vl.dataset.sel = v.dataset.v; selVar(vl); render(); return; }
       var p = e.target.closest('[data-p]'), m = e.target.closest('[data-m]'), t = e.target.closest('[data-t]');
-      if (p) { var it = find(p.dataset.p); cart[it.id] = Math.min((cart[it.id] || 0) + 1, it.max); bump(); }
+      if (p) { var it = find(p.dataset.p); if ((cart[it.id] || 0) >= it.max) return; cart[it.id] = (cart[it.id] || 0) + 1; bump(); emit('rv:add', { id: it.id, name: it.n, from: p }); }
       else if (m) { if (!cart[m.dataset.m]) return; cart[m.dataset.m]--; if (!cart[m.dataset.m]) delete cart[m.dataset.m]; }
-      else if (t) { if (cart[t.dataset.t]) delete cart[t.dataset.t]; else { cart[t.dataset.t] = 1; bump(); } }
+      else if (t) { if (cart[t.dataset.t]) delete cart[t.dataset.t]; else { cart[t.dataset.t] = 1; bump(); emit('rv:add', { id: t.dataset.t, name: find(t.dataset.t).n, from: t }); } }
       else return;
       changed();
     });
   }
+  function selVar(li) { // apunta los botones +/− a la presentación elegida
+    var id = li.dataset.id + '-' + li.dataset.sel, bs = li.querySelectorAll('.qty button');
+    bs[0].dataset.m = id; bs[1].dataset.p = id;
+    li.querySelector('.price').textContent = money(find(id).p);
+  }
   function find(id) { for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i]; return null; }
+  function emit(n, d) { try { document.dispatchEvent(new CustomEvent(n, { detail: d })); } catch (e) {} }
+  function sheetMode() { return window.matchMedia('(max-width: 960px)').matches; }
+  function goTo(el, off) {
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset + (off == null ? -84 : off);
+    if (window.rvLenis) window.rvLenis.scrollTo(Math.max(0, y), { duration: 1.1 });
+    else window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+  function inBag(el) { // centra un campo dentro de la bolsita (que tiene su propio scroll)
+    var bag = $('#pedido'), br = bag.getBoundingClientRect(), er = el.getBoundingClientRect();
+    if (bag.scrollHeight > bag.clientHeight + 4) bag.scrollTo({ top: bag.scrollTop + er.top - br.top - bag.clientHeight / 3, behavior: 'smooth' });
+    if (!sheetMode()) { er = el.getBoundingClientRect(); if (er.top < 70 || er.bottom > window.innerHeight) goTo(el, -window.innerHeight / 3); }
+  }
+  var lastFocus = null;
+  function openSheet() {
+    var bag = $('#pedido'), html = document.documentElement;
+    if (html.classList.contains('sheet-open')) return;
+    lastFocus = document.activeElement;
+    html.classList.add('sheet-open');
+    bag.setAttribute('role', 'dialog'); bag.setAttribute('aria-modal', 'true');
+    if (window.rvLenis) window.rvLenis.stop();
+    setTimeout(function () { $('#sheetclose').focus({ preventScroll: true }); }, 60);
+    emit('rv:sheet', { open: true });
+  }
+  function closeSheet(noFocus) {
+    var bag = $('#pedido'), html = document.documentElement;
+    if (!html.classList.contains('sheet-open')) return;
+    html.classList.remove('sheet-open');
+    bag.removeAttribute('role'); bag.removeAttribute('aria-modal');
+    if (window.rvLenis) window.rvLenis.start();
+    if (!noFocus && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    emit('rv:sheet', { open: false });
+  }
+  function openBag() {
+    var bag = $('#pedido');
+    if (sheetMode()) { openSheet(); return; }
+    goTo(bag, -84);
+    var target = $('#armar').hidden ? $('#foliot') : (totals().ls.length ? $('#nom') : null);
+    if (target) setTimeout(function () { target.focus({ preventScroll: true }); }, 700);
+  }
+  window.rvOpenBag = openBag;
   function bump() { $$('.cnt').forEach(function (e) { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }); }
   function changed() {
     try { localStorage.setItem('rv-cart', JSON.stringify(cart)); } catch (e) {}
@@ -103,20 +185,26 @@
     ls.forEach(function (i) { piezas += cart[i.id]; if (i.p) sub += i.p * cart[i.id]; });
     var zona = val('zona');
     var gratis = !!CONFIG.envioGratisDesde && sub >= CONFIG.envioGratisDesde;
-    var envio = !ls.length || zona === 'recoger' ? 0 : (zona === 'centrica' || zona === 'extendida') ? (gratis ? 0 : CONFIG.envio[zona]) : null;
+    var envio = !ls.length || zona === 'recoger' || gratis ? 0 : (zona === 'centrica' || zona === 'extendida') ? (gratis ? 0 : CONFIG.envio[zona]) : null;
     var com = val('pago') === 'tarjeta' && CONFIG.comisionTarjeta ? Math.round((sub + (envio || 0)) * CONFIG.comisionTarjeta) / 100 : 0;
     return { ls: ls, sub: sub, piezas: piezas, zona: zona, envio: envio, gratis: gratis, com: Math.round(com), total: sub + (envio || 0) + Math.round(com) };
   }
   function render() {
     var t = totals();
     $$('.list li[data-id]').forEach(function (li) {
-      var n = cart[li.dataset.id] || 0, q = li.querySelector('.qty'), tg = li.querySelector('.toggle');
+      var vid = li.dataset.variantes ? li.dataset.id + '-' + li.dataset.sel : li.dataset.id;
+      var n = cart[vid] || 0, q = li.querySelector('.qty'), tg = li.querySelector('.toggle');
+      $$('.sizes [data-v]', li).forEach(function (b) {
+        var on = b.dataset.v === li.dataset.sel, c = cart[li.dataset.id + '-' + b.dataset.v] || 0;
+        b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+        b.classList.toggle('has', c > 0); b.dataset.c = c || '';
+      });
       if (q) { q.querySelector('output').textContent = n; q.classList.toggle('on', n > 0); q.querySelector('[data-m]').disabled = !n; }
       if (tg) { tg.setAttribute('aria-pressed', n ? 'true' : 'false'); tg.textContent = n ? 'Agregada ✓' : 'Me interesa'; }
     });
     $('#lines').innerHTML = '';
     t.ls.forEach(function (i) {
-      var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span');
+      var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span'); li.dataset.id = i.id;
       a.textContent = (i.max === 1 ? '' : cart[i.id] + ' × ') + i.n;
       b.textContent = i.p ? money(i.p * cart[i.id]) : 'se cotiza';
       li.append(a, b); $('#lines').appendChild(li);
@@ -132,6 +220,7 @@
     $$('.cnt').forEach(function (e) { e.textContent = t.piezas; });
     $('.bt').textContent = money(t.total);
     cambio();
+    emit('rv:render', t);
     return t;
   }
 
@@ -174,7 +263,7 @@
       try { localStorage.removeItem('rv-cart'); } catch (e) {}
       $('#nota').value = ''; $('#conc').value = '';
       backToForm(); render();
-      $('#menu').scrollIntoView();
+      closeSheet(true); goTo($('#menu'), -70);
     });
     $('#walink').addEventListener('click', function () {
       // ya se mandó: el siguiente pedido lleva folio nuevo
@@ -183,6 +272,7 @@
       $('#ubic').classList.add('now');
       $('#ubic b').textContent = 'Ahora comparte tu ubicación actual en el chat';
       $('#otro').hidden = false;
+      emit('rv:sent', { el: $('#walink') });
     });
     $('#copyclabe').addEventListener('click', function () {
       var b = this, v = String(CONFIG.banco.CLABE || '').replace(/\s/g, '');
@@ -271,7 +361,7 @@
     $$('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); });
     var t = render(), bad = validate(t);
     $('#err').textContent = bad ? bad.msg : '';
-    if (bad) { if (bad.el) { bad.el.focus({ preventScroll: true }); bad.el.scrollIntoView({ block: 'center' }); } return; }
+    if (bad) { if (bad.el) { bad.el.focus({ preventScroll: true }); inBag(bad.el); emit('rv:error', { el: bad.el }); } return; }
 
     var d = {
       nombre: $('#nom').value.trim(), direccion: val('zona') === 'recoger' ? '' : $('#dir').value.trim(), colonia: val('zona') === 'recoger' ? '' : $('#col').value.trim(),
@@ -325,8 +415,9 @@
 
     var bag = $('#pedido');
     bag.scrollTop = 0;
-    bag.scrollIntoView({ block: 'start' });
+    if (sheetMode()) openSheet(); else goTo(bag, -84);
     $('#foliot').focus({ preventScroll: true });
+    emit('rv:listo', { folio: folio });
   }
   function backToForm() {
     current = null;
@@ -357,10 +448,33 @@
     $$('[data-go]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
-        $('#pedido').scrollIntoView({ block: 'start' });
-        var target = $('#armar').hidden ? $('#foliot') : (totals().ls.length ? $('#nom') : null);
-        if (target) setTimeout(function () { target.focus({ preventScroll: true }); }, 400);
+        openBag();
       });
+    });
+    $('#sheetclose').addEventListener('click', function () { closeSheet(); });
+    $('#scrim').addEventListener('click', function () { closeSheet(); });
+    $('#vermenu').addEventListener('click', function () { closeSheet(true); goTo($('#menu'), -70); });
+    document.addEventListener('keydown', function (e) {
+      if (!document.documentElement.classList.contains('sheet-open')) return;
+      if (e.key === 'Escape') { closeSheet(); return; }
+      if (e.key !== 'Tab') return;
+      var f = $$('#pedido button, #pedido a[href], #pedido input, #pedido select, #pedido textarea, #pedido [tabindex="-1"]:focus').filter(function (x) { return !x.disabled && x.offsetParent !== null && !x.closest('.hp'); });
+      if (!f.length) return;
+      var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      else if (!$('#pedido').contains(document.activeElement)) { e.preventDefault(); a.focus(); }
+    });
+    window.matchMedia('(max-width: 960px)').addEventListener('change', function (m) { if (!m.matches) closeSheet(true); });
+    // enlaces internos con scroll suave
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]:not([data-go])');
+      if (!a || a.getAttribute('href').length < 2) return;
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (!el || el.closest('#pedido')) return;
+      e.preventDefault();
+      goTo(el, a.closest('.chips') ? -124 : -76);
+      if (a.classList.contains('skip')) el.focus({ preventScroll: true });
     });
     if (!('IntersectionObserver' in window)) return;
     var chips = $$('.chips a');
